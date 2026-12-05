@@ -1,0 +1,35 @@
+# Publishes the website from site/, with the trailer from the "trailer" release.
+name: Publish the website
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site.yml']
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Add the trailer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download trailer -p trailer.mp4 -D site || echo "::warning::No trailer release yet"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

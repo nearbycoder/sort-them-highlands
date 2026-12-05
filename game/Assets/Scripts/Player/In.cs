@@ -1,0 +1,151 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Highlands
+{
+    /// <summary>Keyboard, mouse and gamepad in one place. The test bot can drive through <see cref="Bot"/>.</summary>
+    public static class In
+    {
+        public class BotInput
+        {
+            public Vector2 move, look;
+            public bool fire, fireDown, alt, altDown, use, useDown, jump, sprint, crouch, drop;
+            public int slot = -1, scroll;
+        }
+        public static BotInput Bot;
+        public static bool Pad;
+        static Keyboard K => Keyboard.current;
+        static Mouse M => Mouse.current;
+        static Gamepad G => Gamepad.current;
+        static bool Held(Key k) => K != null && K[k].isPressed;
+        static bool Down(Key k) => K != null && K[k].wasPressedThisFrame;
+        static bool hush;
+
+        public static void Track()
+        {
+            if (G != null && (G.leftStick.ReadValue().sqrMagnitude > .1f || G.rightStick.ReadValue().sqrMagnitude > .1f ||
+                              G.buttonSouth.wasPressedThisFrame || G.rightTrigger.wasPressedThisFrame))
+                Pad = true;
+            if (K != null && K.anyKey.wasPressedThisFrame || M != null && M.delta.ReadValue().sqrMagnitude > 16) Pad = false;
+            if (hush && !(M != null && (M.leftButton.isPressed || M.rightButton.isPressed)) && !Held(Key.E) &&
+                !(G != null && (G.rightTrigger.isPressed || G.buttonWest.isPressed || G.buttonSouth.isPressed)))
+                hush = false;
+        }
+        /// <summary>The click that closed a menu must not also throw a coo.</summary>
+        public static void Hush() => hush = Bot == null;
+
+        public static Vector2 Move
+        {
+            get {
+                if (Bot != null) return Bot.move;
+                var v = new Vector2((Held(Key.D) || Held(Key.RightArrow) ? 1 : 0) - (Held(Key.A) || Held(Key.LeftArrow) ? 1 : 0),
+                                    (Held(Key.W) || Held(Key.UpArrow) ? 1 : 0) - (Held(Key.S) || Held(Key.DownArrow) ? 1 : 0));
+                if (G != null) v += G.leftStick.ReadValue();
+                return Vector2.ClampMagnitude(v, 1);
+            }
+        }
+        public static Vector2 Look
+        {
+            get {
+                if (Bot != null) return Bot.look;
+                var v = M != null ? M.delta.ReadValue() * (.075f * Settings.Sens) : Vector2.zero;
+                if (G != null)
+                {
+                    var s = G.rightStick.ReadValue();
+                    v += s * (s.magnitude * 180 * Settings.Sens * Time.deltaTime);
+                }
+                if (Settings.InvertY) v.y = -v.y;
+                return v;
+            }
+        }
+        public static bool Fire => Bot != null ? Bot.fire : !hush && (M != null && M.leftButton.isPressed || G != null && G.rightTrigger.isPressed);
+        public static bool FireDown => Bot != null ? Bot.fireDown
+                                                   : !hush && (M != null && M.leftButton.wasPressedThisFrame || G != null && G.rightTrigger.wasPressedThisFrame);
+        public static bool Alt => Bot != null ? Bot.alt : !hush && (M != null && M.rightButton.isPressed || G != null && G.leftTrigger.isPressed);
+        public static bool AltDown => Bot != null ? Bot.altDown
+                                                  : !hush && (M != null && M.rightButton.wasPressedThisFrame || G != null && G.leftTrigger.wasPressedThisFrame);
+        public static bool UseDown => Bot != null ? Bot.useDown : !hush && (Down(Key.E) || Down(Key.F) || G != null && G.buttonWest.wasPressedThisFrame);
+        public static bool Jump => Bot != null ? Bot.jump : !hush && (Held(Key.Space) || G != null && G.buttonSouth.isPressed);
+        public static bool Sprint => Bot != null ? Bot.sprint : Held(Key.LeftShift) || Held(Key.RightShift) || G != null && G.leftStickButton.isPressed;
+        public static bool Crouch => Bot != null ? Bot.crouch : Held(Key.LeftCtrl) || Held(Key.C) || G != null && G.rightStickButton.isPressed;
+        public static bool DropDown => Bot != null ? Bot.drop : Down(Key.Q) || G != null && G.buttonEast.wasPressedThisFrame;
+        public static bool EscDown => Bot == null && (Down(Key.Escape) || Down(Key.P) || G != null && G.startButton.wasPressedThisFrame);
+        public static bool TabDown => Bot == null && (Down(Key.Tab) || G != null && G.selectButton.wasPressedThisFrame);
+        public static bool BackDown => Bot == null && (Down(Key.Escape) || G != null && G.buttonEast.wasPressedThisFrame);
+        public static int Scroll
+        {
+            get {
+                if (Bot != null)
+                {
+                    int s = Bot.scroll;
+                    Bot.scroll = 0;
+                    return s;
+                }
+                int r = 0;
+                if (M != null)
+                {
+                    float y = M.scroll.ReadValue().y;
+                    r = y > .1f ? -1 : y < -.1f ? 1 : 0;
+                }
+                if (G != null) r += (G.rightShoulder.wasPressedThisFrame ? 1 : 0) - (G.leftShoulder.wasPressedThisFrame ? 1 : 0);
+                if (Down(Key.X)) r++;
+                if (Down(Key.Z)) r--;
+                return r;
+            }
+        }
+        /// <summary>Number keys 1 to 3 fire the abilities; on a pad, the d-pad.</summary>
+        public static int Ability
+        {
+            get {
+                if (Bot != null)
+                {
+                    int b = Bot.slot;
+                    Bot.slot = -1;
+                    return b;
+                }
+                for (int i = 0; i < 3; i++)
+                    if (Down(Key.Digit1 + i) || Down(Key.Numpad1 + i)) return i;
+                if (G != null)
+                {
+                    if (G.dpad.left.wasPressedThisFrame) return 0;
+                    if (G.dpad.up.wasPressedThisFrame) return 1;
+                    if (G.dpad.right.wasPressedThisFrame) return 2;
+                }
+                return -1;
+            }
+        }
+        /// <summary>Menu navigation for the pad.</summary>
+        static float navT;
+        public static Vector2Int Nav
+        {
+            get {
+                if (Bot != null || G == null) return Vector2Int.zero;
+                var v = G.leftStick.ReadValue() + G.dpad.ReadValue();
+                if (v.magnitude < .5f)
+                {
+                    navT = 0;
+                    return Vector2Int.zero;
+                }
+                if (Time.unscaledTime < navT) return Vector2Int.zero;
+                navT = Time.unscaledTime + (navT == 0 ? .34f : .13f);
+                return Mathf.Abs(v.x) > Mathf.Abs(v.y) ? new Vector2Int(v.x > 0 ? 1 : -1, 0) : new Vector2Int(0, v.y > 0 ? 1 : -1);
+            }
+        }
+        /// <summary>Shoulder buttons (or Q/E) flip between menu tabs.</summary>
+        public static int TabStep => Bot != null ? 0 : (G != null && G.rightShoulder.wasPressedThisFrame ? 1 : 0) - (G != null && G.leftShoulder.wasPressedThisFrame ? 1 : 0);
+        public static bool Submit => Bot == null && G != null && G.buttonSouth.wasPressedThisFrame;
+
+        /// <summary>Key names in prompts: [E] becomes a chip with the right button for the device in use.</summary>
+        public static string Say(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return s;
+            if (Pad)
+                return s.Replace("[E]", "<b>Ⓧ</b>").Replace("[LMB]", "<b>RT</b>").Replace("[RMB]", "<b>LT</b>").Replace("[Q]", "<b>Ⓑ</b>")
+                    .Replace("[SHIFT]", "<b>L3</b>").Replace("[CROUCH]", "<b>R3</b>").Replace("[SCROLL]", "<b>LB/RB</b>").Replace("[1]", "<b>◀</b>")
+                    .Replace("[2]", "<b>▲</b>").Replace("[3]", "<b>▶</b>").Replace("[SPACE]", "<b>Ⓐ</b>").Replace("[ESC]", "<b>☰</b>");
+            return s.Replace("[LMB]", "<b>Left Click</b>").Replace("[RMB]", "<b>Right Click</b>").Replace("[SCROLL]", "<b>Scroll</b>")
+                .Replace("[CROUCH]", "<b>Ctrl</b>").Replace("[SHIFT]", "<b>Shift</b>").Replace("[SPACE]", "<b>Space</b>").Replace("[ESC]", "<b>Esc</b>")
+                .Replace("[E]", "<b>E</b>").Replace("[Q]", "<b>Q</b>").Replace("[1]", "<b>1</b>").Replace("[2]", "<b>2</b>").Replace("[3]", "<b>3</b>");
+        }
+    }
+}

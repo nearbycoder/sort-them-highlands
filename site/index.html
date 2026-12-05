@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort Them Highlands: a free, cosy sorting game</title>
+<meta name="description" content="A lorry has tipped 3,251 wee Highland coos all over Hamish's shop floor. Every one has its own shelf. A free, cosy sorting game for Mac and Windows.">
+<meta name="theme-color" content="#7a1f1a">
+<meta property="og:title" content="Sort Them Highlands">
+<meta property="og:description" content="3,251 wee Highland coos, 296 shelves and one very tidy shop. Free for everyone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nearbycoder.github.io/sort-them-highlands/">
+<meta property="og:image" content="https://nearbycoder.github.io/sort-them-highlands/img/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/Fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <video class="sky" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <nav>
+    <a href="#trailer">Trailer</a><a href="#game">Game</a><a href="#hamish">Hamish</a><a href="#download">Download</a><a href="https://github.com/nearbycoder/sort-them-highlands">GitHub</a><a class="cup" href="https://buymeacoffee.com/nearbycoder">Buy me a coffee</a>
+  </nav>
+  <div class="pitch">
+    <h1><img src="img/logo.webp" width="1300" height="650" alt="Sort Them Highlands"></h1>
+    <p>A lorry has tipped 3,251 wee Highland coos all over the shop floor. Every one has its own shelf.</p>
+    <div class="go">
+      <a class="btn big" id="get" href="#download">Download it free</a>
+      <a class="btn big quiet" href="#trailer">Watch the trailer</a>
+    </div>
+  </div>
+  <div class="shelf" id="shelf" aria-hidden="true"></div>
+  <div class="row" id="row" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="cosy" id="trailer">
+  <p class="left"><b id="left">3,251</b> <span id="say">wee coos to sort. Click one.</span></p>
+  <video class="film" controls preload="none" playsinline poster="media/trailer.jpg" src="trailer.mp4"></video>
+</section>
+
+<section class="shop" id="game">
+  <figure class="wide"><video data-src="media/pick.mp4" poster="media/pick.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><h2>Scoop them up</h2><p>Grab a coo, read its name, and carry as many as your arms can hold.</p></figcaption></figure>
+  <figure><video data-src="media/beam.mp4" poster="media/beam.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><h2>Find where it lives</h2><p>296 kinds, each with its own labelled shelf. A golden light shows you the way to begin with.</p></figcaption></figure>
+  <figure><video data-src="media/shelf.mp4" poster="media/shelf.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><h2>Fill every shelf</h2><p>Every coo pays, and every full shelf turns gold.</p></figcaption></figure>
+  <figure><video data-src="media/comebye.mp4" poster="media/comebye.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><h2>Come bye!</h2><p>Spend your money on bigger arms, a longer reach, and a whistle that calls coos to you.</p></figcaption></figure>
+  <figure><video data-src="media/tower.mp4" poster="media/tower.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><h2>Build the tower</h2><p>Seven tiers of plain old Highland coos, with a big red bull on top.</p></figcaption></figure>
+  <figure><video data-src="media/jackpot.mp4" poster="media/jackpot.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><h2>Try the Haggis Pot</h2><p>Three coos in a row pays out. So does a pair, if you're lucky.</p></figcaption></figure>
+  <figure><video data-src="media/pipes.mp4" poster="media/pipes.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><h2>Mind the bagpipes</h2><p>Grumpy things. Disturb them and they swell up and burst.</p></figcaption></figure>
+</section>
+
+<section class="hamish" id="hamish">
+  <img src="img/hamish_happy.webp" width="512" height="512" alt="Hamish, a shaggy old Highland bull in a tweed bunnet and round glasses" loading="lazy">
+  <div>
+    <h2>Meet Hamish</h2>
+    <blockquote>“Morning! The lorry's tipped three thousand wee coos all over my shop floor. Every one has its own shelf. Can you sort them out for me?”</blockquote>
+    <p>Forty years behind the counter and he's never seen the place so untidy. He'll talk you through your first few coos, keep you company at his desk by the fire, and has something special for you once the very last one is on its shelf.</p>
+    <button class="btn" id="voice" type="button">Hear Hamish</button>
+    <audio id="hello" src="media/hamish.mp3" preload="none"></audio>
+  </div>
+</section>
+
+<section class="get" id="download">
+  <h2>Download it free</h2>
+  <p>No adverts, no account and nothing to buy. Plays with a keyboard and mouse or a controller.</p>
+  <ul>
+    <li data-os="mac"><h3>Mac</h3><a class="btn" href="https://github.com/nearbycoder/sort-them-highlands/releases/latest/download/SortThemHighlands-Mac.dmg">Download for Mac</a>
+      <p>For Apple silicon and Intel. Open the disk image and drag <b>Sort Them Highlands</b> into <b>Applications</b>.</p></li>
+    <li data-os="windows"><h3>Windows</h3><a class="btn" href="https://github.com/nearbycoder/sort-them-highlands/releases/latest/download/SortThemHighlands-Windows.zip">Download for Windows</a>
+      <p>Unzip it and open <b>Sort Them Highlands</b>. If Windows warns you, choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
+  </ul>
+</section>
+
+<section class="open">
+  <div class="coos" aria-hidden="true"><img src="img/coo6.webp" alt="" loading="lazy"><img src="img/coo1.webp" alt="" loading="lazy"><img src="img/coo9.webp" alt="" loading="lazy"></div>
+  <div><h2>It's all open source</h2>
+  <p>The code, the shop and every wee coo are yours to take apart. The models are written in Python and built by Blender, and the sounds, music and Hamish's voice were recorded with ElevenLabs.</p>
+  <a class="btn" href="https://github.com/nearbycoder/sort-them-highlands">See how it's made</a> <a class="btn gold" href="https://buymeacoffee.com/nearbycoder">Buy me a coffee</a></div>
+</section>
+</main>
+
+<footer><p>A tribute to <i>Sort Them Ducks</i>, made with Unity and Blender. Not connected to the makers of that game.</p>
+<p><a href="https://github.com/nearbycoder/sort-them-highlands/issues">Report a problem</a> · <a href="https://github.com/nearbycoder/sort-them-highlands/releases">All versions</a></p></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+:root {
+    --ink: rgb(58, 42, 34); --cream: rgb(255, 248, 232); --cream2: rgb(246, 234, 208); --line: rgb(226, 204, 166); --soft: rgb(146, 116, 92);
+    --forest: rgb(36, 62, 46); --forest2: rgb(22, 40, 30); --gold: rgb(246, 196, 70); --gold2: rgb(214, 150, 30);
+    --leaf: rgb(108, 178, 72); --leaf2: rgb(70, 132, 46); --tartan: rgb(184, 42, 56); --heather: rgb(156, 100, 178);
+}
+.root { flex-grow: 1; -unity-font-definition: url("../Fonts/Nunito-ExtraBold.ttf"); color: white; font-size: 24px; }
+.fill { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.row { flex-direction: row; align-items: center; }
+.baseline { align-items: flex-end; }
+.grow { flex-grow: 1; flex-shrink: 1; }
+.hide { display: none; }
+.icon { width: 44px; height: 44px; -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; }
+.glyph { -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; flex-grow: 0; margin: 0 4px; }
+.kt { -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); font-size: 26px; margin: 0 6px; }
+Label { -unity-text-outline-width: 0; }
+
+/* the shared looks: a dark HUD card, a cream pill, bars */
+.hcard { background-image: url("Art/hud.png"); -unity-slice-left: 36; -unity-slice-right: 36; -unity-slice-top: 36; -unity-slice-bottom: 36; -unity-slice-scale: 0.5px;
+         -unity-background-image-tint-color: rgba(24, 42, 32, 0.80); padding: 10px 18px; }
+.pill { background-image: url("Art/card.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px;
+        -unity-background-image-tint-color: rgb(255, 248, 232); color: var(--ink); padding: 6px 20px 9px 12px; }
+.pill.dark { -unity-background-image-tint-color: rgba(24, 42, 32, 0.84); color: white; }
+.bar { height: 10px; border-radius: 5px; background-color: rgba(0, 0, 0, 0.32); margin-top: 6px; overflow: hidden; }
+.bar.thin { height: 7px; border-radius: 4px; margin-top: 4px; }
+.fillbar { height: 100%; width: 0; border-radius: 5px; background-color: var(--gold); transition: width 0.35s ease-out; }
+.num { -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); font-size: 40px; }
+.cnum { -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); font-size: 26px; margin-left: 8px; }
+
+/* ---- HUD ---------------------------------------------------------------------------------- */
+#hud > * { transition: opacity 0.3s; }
+#hud.cine > * { opacity: 0; }
+#hud.cine > #speech, #hud.cine > #big, #hud.cine > #toasts, #hud.cine > #ach { opacity: 1; }
+.vignette { background-image: url("Art/fadeB.png"); -unity-background-image-tint-color: rgba(10, 20, 14, 0.28); height: 150px; bottom: auto; }
+
+#progress { position: absolute; left: 26px; top: 22px; width: 300px; padding: 10px 20px 14px 12px; }
+#progress .badge { width: 62px; height: 62px; border-radius: 31px; background-color: rgba(246, 196, 70, 0.20); border-width: 3px; border-color: var(--gold); margin-right: 12px; align-items: center; justify-content: center; }
+#progress .badge .icon { width: 50px; height: 50px; }
+#progress .num { font-size: 38px; color: white; margin-bottom: -4px; }
+#progress .of { font-size: 20px; color: rgba(255, 255, 255, 0.62); margin: 0 0 4px 6px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+#chips { position: absolute; left: 26px; top: 124px; }
+.chip { padding: 5px 16px 5px 8px; margin-right: 8px; }
+.chip .icon { width: 36px; height: 36px; }
+.chip .cnum { font-size: 23px; }
+
+#goal { position: absolute; top: 22px; left: 50%; translate: -50% 0; padding: 7px 24px 10px 10px; }
+#goal .icon { width: 46px; height: 46px; margin-right: 10px; }
+#goal .gt { font-size: 22px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+#goal .bar { background-color: rgba(58, 42, 34, 0.14); width: 230px; }
+#goal .fillbar { background-color: var(--leaf); }
+
+#money { position: absolute; right: 26px; top: 22px; padding: 8px 24px 10px 12px; }
+#money .icon { width: 48px; height: 48px; margin-right: 8px; }
+#money .num { color: rgb(255, 222, 110); font-size: 38px; }
+#gain { position: absolute; right: 34px; top: 94px; font-size: 30px; color: rgb(255, 226, 110); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf");
+        text-shadow: 0 3px 4px rgba(40, 20, 0, 0.7); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(120, 70, 10); translate: 0 8px; opacity: 0.4; transition: translate 0.3s ease-out-back, opacity 0.2s; }
+#gain.pop { translate: 0 0; opacity: 1; }
+
+/* abilities: round buttons with the key underneath */
+#abilities { position: absolute; left: 26px; bottom: 26px; align-items: flex-end; }
+.ability { width: 92px; height: 112px; margin-right: 10px; align-items: center; }
+.ability .face { width: 84px; height: 84px; border-radius: 42px; background-color: rgba(24, 42, 32, 0.84); border-width: 4px; border-color: rgba(255, 255, 255, 0.16); overflow: hidden; align-items: center; justify-content: center; transition: scale 0.2s ease-out-back, border-color 0.2s; }
+.ability .abi { width: 58px; height: 58px; }
+.ability .cool { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background-color: rgba(8, 14, 10, 0.70); }
+.ability .time { position: absolute; left: 0; right: 0; top: 18px; -unity-text-align: middle-center; font-size: 30px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); text-shadow: 0 2px 4px rgba(0,0,0,0.9); }
+.ability .lock { position: absolute; width: 30px; height: 30px; right: 2px; top: 0; }
+.ability .keypos { position: absolute; bottom: 0; align-self: center; }
+.ability.locked .abi { opacity: 0.25; }
+.ability.locked .keypos { opacity: 0.4; }
+.ability.ready .face { border-color: var(--gold); }
+.ability.active .face { border-color: rgb(130, 236, 206); background-color: rgba(40, 120, 100, 0.92); scale: 1.08 1.08; }
+
+/* hotbar */
+#bottom { position: absolute; left: 0; right: 0; bottom: 24px; align-items: center; }
+#arms { padding: 4px 16px 6px 8px; margin-bottom: 8px; }
+#arms .icon { width: 34px; height: 34px; }
+#arms .cnum { font-size: 22px; }
+#arms.full { -unity-background-image-tint-color: rgba(176, 52, 46, 0.92); }
+.selname { font-size: 24px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85); margin-bottom: 4px; }
+#hud.talking .selname { opacity: 0; }
+#hotbar { justify-content: center; min-height: 10px; }
+.slot { width: 76px; height: 76px; margin: 0 4px; align-items: center; justify-content: center; background-image: url("Art/card.png");
+        -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px;
+        -unity-background-image-tint-color: rgba(24, 42, 32, 0.84); transition: translate 0.15s ease-out, scale 0.15s; }
+.slot .icon { width: 58px; height: 58px; margin-bottom: 3px; }
+.slot .badge { position: absolute; right: -6px; bottom: -4px; min-width: 30px; height: 30px; border-radius: 15px; padding: 0 7px; background-color: var(--gold); color: var(--ink);
+               -unity-text-align: middle-center; font-size: 18px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); border-width: 2px; border-color: white; }
+.slot.sel { -unity-background-image-tint-color: rgb(255, 246, 222); translate: 0 -8px; scale: 1.08 1.08; }
+.slot.sel::after { }
+#hotbar.many .slot { width: 60px; height: 60px; margin: 0 3px; }
+#hotbar.many .slot .icon { width: 46px; height: 46px; }
+#hints { justify-content: center; margin-bottom: 12px; transition: opacity 0.3s; }
+#hud.talking #hints { opacity: 0; }
+.hint { margin: 0 6px; padding: 5px 16px 7px 8px; }
+.hint .kt { font-size: 22px; }
+
+/* crosshair and what it's on */
+#cross { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 5px; background-color: rgba(255, 255, 255, 0.92); border-width: 1px; border-color: rgba(0, 0, 0, 0.3); transition: scale 0.15s ease-out-back; }
+#cross.on { scale: 1.5 1.5; background-color: var(--gold); }
+#aim { position: absolute; left: 50%; top: 50%; translate: -50% 34px; padding: 6px 18px 9px 8px; }
+#aim .aimicon { width: 46px; height: 46px; margin-right: 8px; }
+#aim .name { font-size: 22px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+#aim .count { font-size: 18px; color: var(--soft); margin-left: 10px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+#aim .bar { background-color: rgba(58, 42, 34, 0.14); min-width: 160px; }
+#aim .fillbar { background-color: var(--leaf); }
+#aim.done { -unity-background-image-tint-color: rgb(255, 228, 140); }
+#aim.done .count { color: var(--leaf2); }
+#prompt { position: absolute; left: 0; right: 0; top: 50%; margin-top: 106px; justify-content: center; }
+#prompt .kt { font-size: 26px; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9); }
+#warn { position: absolute; top: 50%; left: 50%; translate: -50% -100px; padding: 6px 22px 9px 22px; -unity-background-image-tint-color: rgb(255, 236, 222); }
+#warn .wt { font-size: 22px; color: rgb(150, 44, 34); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+/* the tutorial's coach card, under the progress chips */
+#coach { position: absolute; left: 26px; top: 188px; width: 430px; padding: 14px 22px 16px 22px; opacity: 0; translate: -40px 0;
+         transition: opacity 0.3s, translate 0.4s ease-out-back, scale 0.18s ease-out; }
+#coach.in { opacity: 1; translate: 0 0; }
+#coach.bump { scale: 1.05 1.05; }
+#hud.talking > #coach { opacity: 0; }
+.chead { justify-content: space-between; margin-bottom: 4px; }
+.ctag { font-size: 15px; letter-spacing: 2px; color: var(--gold); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+.cdot { width: 12px; height: 12px; border-radius: 6px; margin-left: 6px; background-color: rgba(255, 255, 255, 0.22); transition: background-color 0.3s, scale 0.3s ease-out-back; }
+.cdot.past { background-color: var(--leaf); }
+.cdot.on { background-color: var(--gold); scale: 1.3 1.3; }
+.ctitle { font-size: 32px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); color: white; margin-bottom: 6px; }
+.ckeys { min-height: 46px; margin-left: -4px; }
+.ckt { font-size: 24px; color: rgb(255, 226, 120); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); margin: 0 6px; }
+.cbody { font-size: 20px; white-space: normal; color: rgba(255, 255, 255, 0.86); margin-top: 4px; }
+.cprog { margin-top: 10px; }
+.cprog .bar { margin-top: 0; background-color: rgba(255, 255, 255, 0.14); }
+.cprog .fillbar { background-color: var(--gold); }
+.ccount { font-size: 16px; color: rgba(255, 255, 255, 0.7); margin-left: 12px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+#note { position: absolute; top: 96px; left: 50%; translate: -50% 0; padding: 7px 24px 10px 24px; }
+#note .wt { font-size: 22px; }
+
+/* pop-ups */
+#toasts { position: absolute; right: 26px; top: 140px; width: 380px; align-items: flex-end; }
+.toast { margin-bottom: 8px; padding: 6px 20px 9px 8px; translate: 420px 0; opacity: 0; transition: translate 0.35s ease-out-back, opacity 0.3s;
+         background-image: url("Art/card.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px;
+         -unity-background-image-tint-color: rgb(255, 248, 232); color: var(--ink); }
+.toast.in { translate: 0 0; opacity: 1; }
+.toast .icon { width: 48px; height: 48px; margin-right: 10px; }
+.toast .name { font-size: 20px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+.toast .sub { font-size: 16px; color: var(--leaf2); white-space: normal; max-width: 290px; }
+#big { position: absolute; left: 0; right: 0; top: 17%; align-items: center; opacity: 0; scale: 0.6 0.6; transition: opacity 0.35s, scale 0.45s ease-out-back; }
+#big.in { opacity: 1; scale: 1 1; }
+#big .t { font-size: 80px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); color: rgb(255, 230, 128); text-shadow: 0 6px 10px rgba(40, 20, 0, 0.7);
+          -unity-text-outline-width: 3px; -unity-text-outline-color: rgb(130, 60, 10); }
+#big .s { font-size: 30px; text-shadow: 0 2px 6px rgba(0,0,0,0.85); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+
+#speech { position: absolute; left: 50%; bottom: 140px; width: 900px; margin-left: -450px; align-items: flex-end; opacity: 0; translate: 0 30px; transition: opacity 0.25s, translate 0.35s ease-out-back; }
+#speech.in { opacity: 1; translate: 0 0; }
+#speech .face { width: 128px; height: 128px; margin-right: -18px; margin-bottom: -6px; }
+#speech .face .icon { width: 128px; height: 128px; }
+#speech .bubble { background-image: url("Art/card.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px;
+                  -unity-background-image-tint-color: rgb(255, 248, 232); color: var(--ink); padding: 26px 30px 22px 36px; }
+#speech .who { position: absolute; top: -26px; left: 22px; font-size: 24px; padding: 6px 46px 22px 46px; color: var(--cream); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf");
+               background-image: url("Art/ribbon.png"); -unity-background-scale-mode: stretch-to-fill; text-shadow: 0 2px 2px rgba(40, 0, 10, 0.6); }
+#speech .line { font-size: 25px; white-space: normal; -unity-font-definition: url("../Fonts/Nunito-ExtraBold.ttf"); }
+
+#ach { position: absolute; left: 50%; top: 22px; translate: -50% -180px; transition: translate 0.45s ease-out-back;
+       background-image: url("Art/card.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px;
+       -unity-background-image-tint-color: rgb(255, 248, 232); color: var(--ink); padding: 10px 30px 14px 14px; }
+#ach.in { translate: -50% 0; }
+.achring { width: 96px; height: 96px; margin-right: 12px; align-items: center; justify-content: center; background-image: url("Art/ring.png"); }
+#ach .achicon { width: 70px; height: 70px; }
+#ach .cap { color: var(--gold2); font-size: 16px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); letter-spacing: 1px; }
+#ach .name { font-size: 28px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); margin-top: -4px; }
+#ach .sub { font-size: 17px; color: var(--soft); }
+#saved { position: absolute; right: 30px; bottom: 30px; font-size: 18px; color: rgba(255, 255, 255, 0.7); }
+#flash { background-color: white; opacity: 0; }
+#fade { background-color: rgb(20, 28, 22); opacity: 0; }
+
+/* ---- menus ---------------------------------------------------------------------------------- */
+#menu { background-color: rgba(14, 26, 19, 0.78); align-items: center; justify-content: center;
+        background-image: url("Art/pattern.png"); background-repeat: repeat repeat; background-size: 300px 300px; -unity-background-image-tint-color: rgba(255,255,255,0.45); }
+#menu.clear { background-color: rgba(0, 0, 0, 0); background-image: url("Art/fadeL.png"); background-size: 100% 100%; -unity-background-image-tint-color: rgba(10, 22, 15, 0.72); }
+.panel { background-image: url("Art/panel.png"); -unity-slice-left: 80; -unity-slice-right: 80; -unity-slice-top: 80; -unity-slice-bottom: 80; -unity-slice-scale: 0.5px;
+         color: var(--ink); padding: 58px 46px 34px 46px; align-items: stretch; scale: 0.94 0.94; opacity: 0; transition: scale 0.3s ease-out-back, opacity 0.2s; }
+.panel.in { scale: 1 1; opacity: 1; }
+.panel.small { width: 640px; }
+.panel.wide { width: 1240px; max-height: 96%; }
+.ribbon { position: absolute; top: -38px; left: 50%; translate: -50% 0; height: 94px; min-width: 420px; padding: 0 80px 22px 80px; justify-content: center; align-items: center;
+          background-image: url("Art/ribbon.png"); -unity-slice-left: 96; -unity-slice-right: 96; -unity-slice-top: 0; -unity-slice-bottom: 0; -unity-slice-scale: 0.62px; }
+.ribbon .rt { font-size: 36px; color: var(--cream); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); white-space: nowrap; text-shadow: 0 3px 2px rgba(40, 0, 10, 0.6); }
+.panel.title { background-image: none; position: absolute; left: 90px; top: 64px; width: 640px; padding: 0; }
+.logo { width: 620px; height: 310px; -unity-background-scale-mode: scale-to-fit; }
+.logo.small { width: 440px; height: 220px; align-self: center; margin-top: -10px; }
+.tag { font-size: 28px; color: var(--cream); text-shadow: 0 2px 6px rgba(0,0,0,0.8); margin: -8px 0 26px 60px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+.buttons { align-items: stretch; }
+.panel.title .buttons { width: 420px; margin-left: 60px; }
+
+.btn { background-image: url("Art/button.png"); -unity-slice-left: 50; -unity-slice-right: 50; -unity-slice-top: 44; -unity-slice-bottom: 56; -unity-slice-scale: 0.5px;
+       -unity-background-image-tint-color: rgb(255, 246, 228); color: var(--ink); padding: 12px 26px 18px 26px; margin: 4px 0; font-size: 27px; -unity-text-align: middle-center;
+       -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); transition: scale 0.14s ease-out-back, -unity-background-image-tint-color 0.14s, translate 0.14s; }
+.btn.big { -unity-background-image-tint-color: var(--leaf); color: white; text-shadow: 0 2px 1px rgba(30, 70, 10, 0.6); font-size: 30px; }
+.btn.red { -unity-background-image-tint-color: rgb(214, 86, 74); color: white; }
+.btn:hover, .btn.pf { scale: 1.05 1.05; -unity-background-image-tint-color: rgb(255, 226, 120); color: var(--ink); text-shadow: none; }
+.btn.big:hover, .btn.big.pf { -unity-background-image-tint-color: rgb(140, 210, 90); color: white; }
+.btn:active { translate: 0 3px; }
+.foot { font-size: 16px; color: rgba(250, 243, 226, 0.8); margin-top: 18px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+.panel.title .foot { margin-left: 60px; }
+.center { -unity-text-align: middle-center; white-space: normal; }
+.sub { font-size: 20px; color: var(--soft); }
+.stats3 { justify-content: space-between; margin-bottom: 14px; }
+.statbox { align-items: center; width: 24%; padding: 10px 4px 14px 4px; background-image: url("Art/card.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px; -unity-background-image-tint-color: rgb(255, 255, 255); }
+.statbox .icon { width: 52px; height: 52px; }
+.statbox .v { font-size: 24px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+.statbox .c { font-size: 15px; color: var(--soft); }
+.buttons2 { justify-content: center; margin-top: 16px; }
+.buttons2 .btn { min-width: 260px; margin: 0 8px; }
+.cols { flex-direction: row; }
+.col { flex-grow: 1; flex-basis: 0; margin: 0 14px; }
+.col .head { font-size: 24px; color: var(--forest); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); margin: 14px 0 6px 0; border-bottom-width: 2px; border-color: var(--line); }
+.setrow { flex-direction: row; align-items: center; min-height: 54px; }
+.setrow .lab { width: 200px; font-size: 20px; }
+.setrow .val { width: 70px; font-size: 20px; -unity-text-align: middle-right; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+.slider { flex-grow: 1; margin: 0 8px; }
+.slider #unity-tracker { background-color: var(--line); border-width: 0; height: 10px; margin-top: -5px; border-radius: 5px; }
+.slider #unity-dragger { background-color: var(--leaf); border-width: 3px; border-color: white; width: 28px; height: 28px; border-radius: 14px; margin-top: -14px; }
+.choice { flex-grow: 1; }
+.opt { font-size: 19px; padding: 6px 12px 11px 12px; margin: 2px 4px 2px 0; flex-grow: 1; }
+.opt.on, .opt.on:hover, .opt.on.pf { -unity-background-image-tint-color: var(--forest); color: var(--cream); text-shadow: none; }
+.cycle { flex-grow: 1; flex-direction: row; align-items: center; justify-content: flex-end; }
+.cyc { width: 44px; padding: 4px 0 9px 0; margin: 0; font-size: 20px; -unity-font-style: bold; }
+.cycval { min-width: 150px; -unity-text-align: middle-center; font-size: 19px; color: var(--ink); -unity-font-style: bold; }
+
+/* money chip on menus */
+.moneyline { position: absolute; right: 44px; top: -22px; padding: 5px 22px 8px 10px; }
+.moneyline .icon { width: 40px; height: 40px; }
+.moneyline .num { color: rgb(255, 222, 110); margin-left: 6px; font-size: 30px; }
+
+/* MOO-VE UP: a grid of cards and a detail pane */
+.shop { flex-direction: row; align-items: stretch; margin-top: 6px; }
+.grid { flex-direction: row; flex-wrap: wrap; width: 690px; align-content: flex-start; }
+.upcard { width: 214px; height: 176px; margin: 0 12px 12px 0; align-items: center; justify-content: flex-start; padding: 10px 8px 14px 8px;
+          background-image: url("Art/card.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px;
+          -unity-background-image-tint-color: rgb(255, 255, 255); transition: scale 0.14s ease-out-back, translate 0.14s; }
+.upcard:hover, .upcard.pf, .upcard.sel { scale: 1.04 1.04; -unity-background-image-tint-color: rgb(255, 240, 196); }
+.upcard.sel { translate: 0 -3px; }
+.upcard.max { -unity-background-image-tint-color: rgb(236, 244, 226); }
+.upicon { width: 66px; height: 66px; }
+.upcard .name { font-size: 20px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); -unity-text-align: middle-center; white-space: nowrap; }
+.pips { margin: 3px 0 4px 0; justify-content: center; }
+.pip { width: 16px; height: 8px; border-radius: 4px; margin: 0 2px; background-color: var(--line); }
+.pip.on { background-color: var(--leaf); }
+.chipprice { padding: 2px 14px 4px 6px; border-radius: 16px; background-color: var(--gold); }
+.chipprice .icon { width: 26px; height: 26px; }
+.chipprice Label { font-size: 19px; margin-left: 4px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); color: var(--ink); }
+.chipprice.poor { background-color: var(--cream2); }
+.chipprice.poor Label { color: rgb(176, 120, 104); }
+.chipdone { font-size: 18px; color: var(--leaf2); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); margin-top: 3px; }
+.detail { flex-grow: 1; margin-left: 4px; padding: 22px 26px 22px 26px; align-items: center;
+          background-image: url("Art/card.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px;
+          -unity-background-image-tint-color: rgb(250, 238, 212); }
+.detail .bigicon { width: 150px; height: 150px; }
+.detail .dname { font-size: 34px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); margin-top: 4px; }
+.detail .ddesc { font-size: 20px; color: var(--soft); white-space: normal; -unity-text-align: upper-center; margin: 4px 0 10px 0; }
+.detail .dkeys { justify-content: center; margin-bottom: 8px; }
+.detail .dkeys .kt { font-size: 20px; color: var(--soft); }
+.detail .pips .pip { width: 26px; height: 10px; border-radius: 5px; }
+.detail .lvl { font-size: 18px; color: var(--soft); margin-top: 2px; }
+.detail .vals { margin: 12px 0 0 0; }
+.detail .from { font-size: 40px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); color: var(--ink); }
+.detail .arrow { font-size: 30px; color: var(--gold2); margin: 0 14px; }
+.detail .to { font-size: 40px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); color: var(--leaf2); }
+.detail .spacer { flex-grow: 1; }
+.detail .btn { align-self: stretch; margin-top: 12px; }
+.detail .btn.poor { -unity-background-image-tint-color: rgb(226, 214, 192); color: rgb(150, 120, 100); text-shadow: none; }
+
+/* the achievements book */
+.achgrid { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.achrow { width: 24%; height: 214px; margin-bottom: 12px; padding: 12px 10px 16px 10px; align-items: center; flex-direction: column;
+          background-image: url("Art/card.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px;
+          -unity-background-image-tint-color: rgb(232, 224, 206); }
+.achrow .achi { width: 84px; height: 84px; opacity: 0.35; }
+.achrow.got { -unity-background-image-tint-color: rgb(255, 255, 255); }
+.achrow.got .achi { opacity: 1; }
+.achrow .name { font-size: 20px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); -unity-text-align: middle-center; margin-top: 4px; }
+.achrow .sub { font-size: 15px; white-space: normal; -unity-text-align: upper-center; color: var(--soft); }
+.achrow .grow { align-items: center; }
+
+.panel.credits { width: 780px; align-items: center; }
+.panel.credits .headline { font-size: 52px; color: var(--gold2); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); margin: 6px 0; -unity-text-outline-width: 0; }
+.panel.credits .foot { color: var(--soft); text-shadow: none; }
+.panel.credits .buttons { width: 400px; margin-top: 18px; }
+.panel.credits .hamish { width: 150px; height: 150px; margin-top: -6px; }
+
+#fps { position: absolute; bottom: 6px; right: 14px; -unity-text-align: lower-right; font-size: 15px; color: rgb(255, 250, 235); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+
+/* settings */
+.panel.settings { width: 980px; max-height: 96%; }
+.tabs { justify-content: center; margin: 10px 0 8px 0; }
+.tab { align-items: center; padding: 8px 22px 12px 18px; margin: 0 5px; background-image: url("Art/button.png"); -unity-slice-left: 50; -unity-slice-right: 50; -unity-slice-top: 44; -unity-slice-bottom: 56; -unity-slice-scale: 0.5px;
+       -unity-background-image-tint-color: var(--cream2); transition: scale 0.14s ease-out-back, -unity-background-image-tint-color 0.14s; }
+.tab:hover, .tab.pf { scale: 1.05 1.05; -unity-background-image-tint-color: rgb(255, 226, 120); }
+.tab.on, .tab.on:hover, .tab.on.pf { -unity-background-image-tint-color: var(--forest); }
+.tab .tlab { font-size: 23px; color: var(--ink); -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+.tab.on .tlab { color: var(--cream); }
+.tab .ticon { width: 34px; height: 34px; margin-right: 8px; }
+.setbody { background-color: rgba(226, 204, 166, 0.28); border-radius: 18px; padding: 10px 26px; margin: 6px 0 8px 0; min-height: 400px; }
+.setbody .setrow { min-height: 62px; padding: 2px 10px; border-radius: 12px; border-bottom-width: 1px; border-color: rgba(146, 116, 92, 0.18); }
+.setbody .setrow.pf { background-color: rgba(255, 226, 120, 0.45); }
+.setbody .labs { width: 330px; }
+.setbody .lab { width: auto; font-size: 21px; -unity-font-definition: url("../Fonts/Fredoka-SemiBold.ttf"); }
+.setbody .note { font-size: 14px; color: var(--soft); white-space: normal; margin-top: -2px; }
+.setbody .val { width: 74px; }
+.recline { align-items: center; justify-content: space-between; padding: 4px 10px 8px 10px; }
+.recline .rec { font-size: 16px; color: var(--leaf2); }
+.btn.small { font-size: 18px; padding: 4px 18px 9px 18px; margin: 0; -unity-background-image-tint-color: var(--leaf); color: white; }

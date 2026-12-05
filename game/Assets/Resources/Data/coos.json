@@ -1,0 +1,2251 @@
+{
+ "categories": [
+  {
+   "id": "highland_games",
+   "name": "Highland Games",
+   "folder": "HighlandGames",
+   "types": [
+    {
+     "id": "Piper",
+     "name": "Piper",
+     "fur": "ginger",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "CaberTosser",
+     "name": "Caber Tosser",
+     "fur": "red",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "HammerThrower",
+     "name": "Hammer Thrower",
+     "fur": "dun",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "StonePutter",
+     "name": "Stone Putter",
+     "fur": "brindle",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "HighlandDancer",
+     "name": "Highland Dancer",
+     "fur": "white",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "DrumMajor",
+     "name": "Drum Major",
+     "fur": "black",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "TugOWar",
+     "name": "Tug of War",
+     "fur": "ginger",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "SackRacer",
+     "name": "Sack Racer",
+     "fur": "dun",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Champion",
+     "name": "Champion",
+     "fur": "red",
+     "count": 9,
+     "price": 2
+    },
+    {
+     "id": "Referee",
+     "name": "Referee",
+     "fur": "silver",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "HillRunner",
+     "name": "Hill Runner",
+     "fur": "brindle",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "ClanChief",
+     "name": "Clan Chief",
+     "fur": "ginger",
+     "count": 14,
+     "price": 2
+    }
+   ]
+  },
+  {
+   "id": "folklore",
+   "name": "Folklore",
+   "folder": "Folklore",
+   "types": [
+    {
+     "id": "Nessie",
+     "name": "Nessie",
+     "fur": "ginger",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "Kelpie",
+     "name": "Kelpie",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Selkie",
+     "name": "Selkie",
+     "fur": "white",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Unicorn",
+     "name": "Unicorn",
+     "fur": "white",
+     "count": 10,
+     "price": 2
+    },
+    {
+     "id": "Fairy",
+     "name": "Fairy",
+     "fur": "dun",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Brownie",
+     "name": "Brownie",
+     "fur": "silver",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Dragon",
+     "name": "Dragon",
+     "fur": "brindle",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Wizard",
+     "name": "Wizard",
+     "fur": "silver",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Giant",
+     "name": "Giant",
+     "fur": "red",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "WillOTheWisp",
+     "name": "Will-o'-the-Wisp",
+     "fur": "black",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Bard",
+     "name": "Bard",
+     "fur": "brindle",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "HaggisHunter",
+     "name": "Haggis Hunter",
+     "fur": "ginger",
+     "count": 14,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "name": "Weather",
+   "folder": "Weather",
+   "types": [
+    {
+     "id": "Sunny",
+     "name": "Sunny",
+     "fur": "ginger",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Rainy",
+     "name": "Rainy",
+     "fur": "black",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Cloudy",
+     "name": "Cloudy",
+     "fur": "sky",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Snowy",
+     "name": "Snowy",
+     "fur": "loch",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Stormy",
+     "name": "Stormy",
+     "fur": "dun",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Windy",
+     "name": "Windy",
+     "fur": "red",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Rainbow",
+     "name": "Rainbow",
+     "fur": "brindle",
+     "count": 9,
+     "price": 2
+    },
+    {
+     "id": "Tornado",
+     "name": "Tornado",
+     "fur": "silver",
+     "count": 14,
+     "price": 2
+    },
+    {
+     "id": "Moonlight",
+     "name": "Moonlight",
+     "fur": "white",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Weathervane",
+     "name": "Weathervane",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Forecaster",
+     "name": "Forecaster",
+     "fur": "red",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "WeatherBalloon",
+     "name": "Weather Balloon",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "baking",
+   "name": "Baking & Tea",
+   "folder": "BakingTea",
+   "types": [
+    {
+     "id": "Baker",
+     "name": "Baker",
+     "fur": "ginger",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Shortbread",
+     "name": "Shortbread",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Scone",
+     "name": "Scone",
+     "fur": "dun",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Porridge",
+     "name": "Porridge",
+     "fur": "brindle",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Tablet",
+     "name": "Tablet",
+     "fur": "red",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Teapot",
+     "name": "Teapot",
+     "fur": "white",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "TeaCosy",
+     "name": "Tea Cosy",
+     "fur": "silver",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "JamJar",
+     "name": "Jam Jar",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "PancakeStack",
+     "name": "Pancake Stack",
+     "fur": "black",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "Cupcake",
+     "name": "Cupcake",
+     "fur": "white",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Gingerbread",
+     "name": "Gingerbread",
+     "fur": "dun",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Doughnut",
+     "name": "Doughnut",
+     "fur": "red",
+     "count": 11,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "fruits",
+   "name": "Fruits & Berries",
+   "folder": "FruitsBerries",
+   "types": [
+    {
+     "id": "Strawberry",
+     "name": "Strawberry",
+     "fur": "white",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Raspberry",
+     "name": "Raspberry",
+     "fur": "dun",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Blueberry",
+     "name": "Blueberry",
+     "fur": "ginger",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Bramble",
+     "name": "Bramble",
+     "fur": "silver",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Apple",
+     "name": "Apple",
+     "fur": "red",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Lemon",
+     "name": "Lemon",
+     "fur": "black",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Orange",
+     "name": "Orange",
+     "fur": "brindle",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Watermelon",
+     "name": "Watermelon",
+     "fur": "dun",
+     "count": 14,
+     "price": 2
+    },
+    {
+     "id": "Cherry",
+     "name": "Cherry",
+     "fur": "white",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Banana",
+     "name": "Banana",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Grapes",
+     "name": "Grapes",
+     "fur": "ginger",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Pineapple",
+     "name": "Pineapple",
+     "fur": "black",
+     "count": 8,
+     "price": 2
+    }
+   ]
+  },
+  {
+   "id": "garden",
+   "name": "Garden",
+   "folder": "Garden",
+   "types": [
+    {
+     "id": "Gardener",
+     "name": "Gardener",
+     "fur": "ginger",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Gnome",
+     "name": "Gnome",
+     "fur": "brindle",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Sunflower",
+     "name": "Sunflower",
+     "fur": "black",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "Thistle",
+     "name": "Thistle",
+     "fur": "red",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "Toadstool",
+     "name": "Toadstool",
+     "fur": "silver",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Snail",
+     "name": "Snail",
+     "fur": "dun",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Bumblebee",
+     "name": "Bumblebee",
+     "fur": "white",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Ladybird",
+     "name": "Ladybird",
+     "fur": "dun",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Daffodil",
+     "name": "Daffodil",
+     "fur": "brindle",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Bluebell",
+     "name": "Bluebell",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Scarecrow",
+     "name": "Scarecrow",
+     "fur": "silver",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Butterfly",
+     "name": "Butterfly",
+     "fur": "black",
+     "count": 10,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "seaside",
+   "name": "Seaside",
+   "folder": "Seaside",
+   "types": [
+    {
+     "id": "Fisher",
+     "name": "Fisher",
+     "fur": "brindle",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "LighthouseKeeper",
+     "name": "Lighthouse Keeper",
+     "fur": "dun",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Sailor",
+     "name": "Sailor",
+     "fur": "ginger",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Diver",
+     "name": "Diver",
+     "fur": "silver",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "Mermaid",
+     "name": "Mermaid",
+     "fur": "white",
+     "count": 10,
+     "price": 2
+    },
+    {
+     "id": "Crab",
+     "name": "Crab",
+     "fur": "dun",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Puffin",
+     "name": "Puffin",
+     "fur": "black",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Surfer",
+     "name": "Surfer",
+     "fur": "dun",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Lifeguard",
+     "name": "Lifeguard",
+     "fur": "ginger",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Swimmer",
+     "name": "Swimmer",
+     "fur": "black",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Sandcastle",
+     "name": "Sandcastle",
+     "fur": "red",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "IceCream",
+     "name": "Ice Cream",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "pirates",
+   "name": "Pirates",
+   "folder": "Pirates",
+   "types": [
+    {
+     "id": "Captain",
+     "name": "Captain",
+     "fur": "ginger",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "ParrotPal",
+     "name": "Parrot Pal",
+     "fur": "white",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Deckhand",
+     "name": "Deckhand",
+     "fur": "dun",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Lookout",
+     "name": "Lookout",
+     "fur": "silver",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "TreasureKeeper",
+     "name": "Treasure Keeper",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Cannoneer",
+     "name": "Cannoneer",
+     "fur": "silver",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "PegLeg",
+     "name": "Peg Leg",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Navigator",
+     "name": "Navigator",
+     "fur": "red",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "GalleyCook",
+     "name": "Galley Cook",
+     "fur": "red",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "GhostPirate",
+     "name": "Ghost Pirate",
+     "fur": "custom",
+     "count": 14,
+     "price": 2
+    },
+    {
+     "id": "Swashbuckler",
+     "name": "Swashbuckler",
+     "fur": "brindle",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "PirateQueen",
+     "name": "Pirate Queen",
+     "fur": "white",
+     "count": 12,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "space",
+   "name": "Space",
+   "folder": "Space",
+   "types": [
+    {
+     "id": "Astronaut",
+     "name": "Astronaut",
+     "fur": "dun",
+     "count": 10,
+     "price": 2
+    },
+    {
+     "id": "Alien",
+     "name": "Alien",
+     "fur": "moss",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Rocket",
+     "name": "Rocket",
+     "fur": "silver",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "MoonWalker",
+     "name": "Moon Walker",
+     "fur": "brindle",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Star",
+     "name": "Star",
+     "fur": "red",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "RingedPlanet",
+     "name": "Ringed Planet",
+     "fur": "heather",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Robot",
+     "name": "Robot",
+     "fur": "ginger",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "UfoPilot",
+     "name": "UFO Pilot",
+     "fur": "black",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "Comet",
+     "name": "Comet",
+     "fur": "white",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "MissionControl",
+     "name": "Mission Control",
+     "fur": "white",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Satellite",
+     "name": "Satellite",
+     "fur": "dun",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "SpaceCadet",
+     "name": "Space Cadet",
+     "fur": "ginger",
+     "count": 14,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "name": "Music",
+   "folder": "Music",
+   "types": [
+    {
+     "id": "Fiddler",
+     "name": "Fiddler",
+     "fur": "ginger",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Accordion",
+     "name": "Accordion",
+     "fur": "black",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Tuba",
+     "name": "Tuba",
+     "fur": "red",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Drummer",
+     "name": "Drummer",
+     "fur": "silver",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Singer",
+     "name": "Singer",
+     "fur": "pink",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Dj",
+     "name": "DJ",
+     "fur": "brindle",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Harpist",
+     "name": "Harpist",
+     "fur": "white",
+     "count": 8,
+     "price": 2
+    },
+    {
+     "id": "Trumpeter",
+     "name": "Trumpeter",
+     "fur": "black",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Conductor",
+     "name": "Conductor",
+     "fur": "brindle",
+     "count": 9,
+     "price": 2
+    },
+    {
+     "id": "RockStar",
+     "name": "Rock Star",
+     "fur": "red",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Banjo",
+     "name": "Banjo",
+     "fur": "dun",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "CeilidhCaller",
+     "name": "Ceilidh Caller",
+     "fur": "ginger",
+     "count": 8,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "jobs",
+   "name": "Jobs",
+   "folder": "Jobs",
+   "types": [
+    {
+     "id": "Doctor",
+     "name": "Doctor",
+     "fur": "brindle",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Nurse",
+     "name": "Nurse",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Firefighter",
+     "name": "Firefighter",
+     "fur": "black",
+     "count": 11,
+     "price": 2
+    },
+    {
+     "id": "Police",
+     "name": "Police",
+     "fur": "white",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Postie",
+     "name": "Postie",
+     "fur": "dun",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Farmer",
+     "name": "Farmer",
+     "fur": "red",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Builder",
+     "name": "Builder",
+     "fur": "silver",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Vet",
+     "name": "Vet",
+     "fur": "black",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Teacher",
+     "name": "Teacher",
+     "fur": "red",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Scientist",
+     "name": "Scientist",
+     "fur": "silver",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Pilot",
+     "name": "Pilot",
+     "fur": "dun",
+     "count": 8,
+     "price": 2
+    },
+    {
+     "id": "Chef",
+     "name": "Chef",
+     "fur": "ginger",
+     "count": 11,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "name": "Sports",
+   "folder": "Sports",
+   "types": [
+    {
+     "id": "Golfer",
+     "name": "Golfer",
+     "fur": "ginger",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "Curler",
+     "name": "Curler",
+     "fur": "brindle",
+     "count": 14,
+     "price": 2
+    },
+    {
+     "id": "Footballer",
+     "name": "Footballer",
+     "fur": "black",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "RugbyPlayer",
+     "name": "Rugby Player",
+     "fur": "red",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "TennisPlayer",
+     "name": "Tennis Player",
+     "fur": "dun",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Skier",
+     "name": "Skier",
+     "fur": "ginger",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Boxer",
+     "name": "Boxer",
+     "fur": "white",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Cyclist",
+     "name": "Cyclist",
+     "fur": "black",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Skater",
+     "name": "Skater",
+     "fur": "red",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "ShintyPlayer",
+     "name": "Shinty Player",
+     "fur": "dun",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Climber",
+     "name": "Climber",
+     "fur": "brindle",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "BowlsPlayer",
+     "name": "Bowls Player",
+     "fur": "silver",
+     "count": 11,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "halloween",
+   "name": "Halloween",
+   "folder": "Halloween",
+   "types": [
+    {
+     "id": "Witch",
+     "name": "Witch",
+     "fur": "red",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Ghost",
+     "name": "Ghost",
+     "fur": "black",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Vampire",
+     "name": "Vampire",
+     "fur": "white",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Pumpkin",
+     "name": "Pumpkin",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Mummy",
+     "name": "Mummy",
+     "fur": "brindle",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Skeleton",
+     "name": "Skeleton",
+     "fur": "dun",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Frankencoo",
+     "name": "Frankencoo",
+     "fur": "moss",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Bat",
+     "name": "Bat",
+     "fur": "silver",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Guiser",
+     "name": "Trick-or-Treater",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "BlackCat",
+     "name": "Black Cat",
+     "fur": "white",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Spider",
+     "name": "Spider",
+     "fur": "dun",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "NeepLantern",
+     "name": "Turnip Lantern",
+     "fur": "ginger",
+     "count": 10,
+     "price": 2
+    }
+   ]
+  },
+  {
+   "id": "royals",
+   "name": "Castle & Crown",
+   "folder": "CastleCrown",
+   "types": [
+    {
+     "id": "King",
+     "name": "King",
+     "fur": "ginger",
+     "count": 14,
+     "price": 2
+    },
+    {
+     "id": "Queen",
+     "name": "Queen",
+     "fur": "white",
+     "count": 10,
+     "price": 2
+    },
+    {
+     "id": "Knight",
+     "name": "Knight",
+     "fur": "dun",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Jester",
+     "name": "Jester",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Princess",
+     "name": "Princess",
+     "fur": "brindle",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Prince",
+     "name": "Prince",
+     "fur": "red",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "CastleWarder",
+     "name": "Castle Warder",
+     "fur": "silver",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Bard",
+     "name": "Bard",
+     "fur": "dun",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Herald",
+     "name": "Herald",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "CourtPainter",
+     "name": "Court Painter",
+     "fur": "white",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Archer",
+     "name": "Archer",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Falconer",
+     "name": "Falconer",
+     "fur": "red",
+     "count": 10,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "winter",
+   "name": "Winter & Hogmanay",
+   "folder": "WinterHogmanay",
+   "types": [
+    {
+     "id": "FatherFrost",
+     "name": "Father Frost",
+     "fur": "dun",
+     "count": 14,
+     "price": 2
+    },
+    {
+     "id": "Elf",
+     "name": "Elf",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Snowman",
+     "name": "Snowman",
+     "fur": "white",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Reindeer",
+     "name": "Reindeer",
+     "fur": "brindle",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Gingerbread",
+     "name": "Gingerbread",
+     "fur": "dun",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Present",
+     "name": "Present",
+     "fur": "ginger",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "HogmanayReveller",
+     "name": "Hogmanay Reveller",
+     "fur": "red",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "FirstFooter",
+     "name": "First Footer",
+     "fur": "black",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "SnowballFighter",
+     "name": "Snowball Fighter",
+     "fur": "silver",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "HotToddy",
+     "name": "Hot Toddy",
+     "fur": "red",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Penguin",
+     "name": "Penguin",
+     "fur": "white",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "ChristmasTree",
+     "name": "Christmas Tree",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "onesies",
+   "name": "Animal Onesies",
+   "folder": "AnimalOnesies",
+   "types": [
+    {
+     "id": "Fox",
+     "name": "Fox",
+     "fur": "dun",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Bunny",
+     "name": "Bunny",
+     "fur": "brindle",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Bear",
+     "name": "Bear",
+     "fur": "white",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Frog",
+     "name": "Frog",
+     "fur": "ginger",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Panda",
+     "name": "Panda",
+     "fur": "black",
+     "count": 14,
+     "price": 2
+    },
+    {
+     "id": "Lion",
+     "name": "Lion",
+     "fur": "red",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Tiger",
+     "name": "Tiger",
+     "fur": "white",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Owl",
+     "name": "Owl",
+     "fur": "silver",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Sheep",
+     "name": "Sheep",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Puppy",
+     "name": "Puppy",
+     "fur": "red",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "RedSquirrel",
+     "name": "Red Squirrel",
+     "fur": "dun",
+     "count": 10,
+     "price": 2
+    },
+    {
+     "id": "Hedgehog",
+     "name": "Hedgehog",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "countries",
+   "name": "Around the World",
+   "folder": "AroundTheWorld",
+   "types": [
+    {
+     "id": "Parisian",
+     "name": "Parisian",
+     "fur": "ginger",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Gondolier",
+     "name": "Gondolier",
+     "fur": "white",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "MatsuriDancer",
+     "name": "Matsuri Dancer",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Mariachi",
+     "name": "Mariachi",
+     "fur": "dun",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "BallparkFan",
+     "name": "Ballpark Fan",
+     "fur": "silver",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "SambaStar",
+     "name": "Samba Star",
+     "fur": "ginger",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "BhangraDancer",
+     "name": "Bhangra Dancer",
+     "fur": "red",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "TulipGrower",
+     "name": "Tulip Grower",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Mountie",
+     "name": "Mountie",
+     "fur": "dun",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "AlphornPlayer",
+     "name": "Alphorn Player",
+     "fur": "white",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "LionDancer",
+     "name": "Lion Dancer",
+     "fur": "black",
+     "count": 9,
+     "price": 2
+    },
+    {
+     "id": "GreekDancer",
+     "name": "Greek Dancer",
+     "fur": "silver",
+     "count": 11,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "circus",
+   "name": "Circus",
+   "folder": "Circus",
+   "types": [
+    {
+     "id": "Ringmaster",
+     "name": "Ringmaster",
+     "fur": "white",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "Clown",
+     "name": "Clown",
+     "fur": "dun",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Juggler",
+     "name": "Juggler",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Strongman",
+     "name": "Strongman",
+     "fur": "ginger",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Acrobat",
+     "name": "Acrobat",
+     "fur": "silver",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Magician",
+     "name": "Magician",
+     "fur": "red",
+     "count": 10,
+     "price": 2
+    },
+    {
+     "id": "LionTamer",
+     "name": "Lion Tamer",
+     "fur": "brindle",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "TightropeWalker",
+     "name": "Tightrope Walker",
+     "fur": "white",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "BalloonSeller",
+     "name": "Balloon Seller",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "HumanCannonball",
+     "name": "Human Cannonball",
+     "fur": "dun",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "PlateSpinner",
+     "name": "Plate Spinner",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "PopcornSeller",
+     "name": "Popcorn Seller",
+     "fur": "black",
+     "count": 9,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "wild_west",
+   "name": "Wild West",
+   "folder": "WildWest",
+   "types": [
+    {
+     "id": "Cowboy",
+     "name": "Cowboy",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Sheriff",
+     "name": "Sheriff",
+     "fur": "black",
+     "count": 9,
+     "price": 2
+    },
+    {
+     "id": "Bandit",
+     "name": "Bandit",
+     "fur": "dun",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "RodeoRider",
+     "name": "Rodeo Rider",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Prospector",
+     "name": "Prospector",
+     "fur": "red",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Cactus",
+     "name": "Cactus",
+     "fur": "moss",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "LassoTwirler",
+     "name": "Lasso Twirler",
+     "fur": "red",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "ChuckwagonCook",
+     "name": "Chuckwagon Cook",
+     "fur": "ginger",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "LineDancer",
+     "name": "Line Dancer",
+     "fur": "white",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "RodeoClown",
+     "name": "Rodeo Clown",
+     "fur": "dun",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Blacksmith",
+     "name": "Blacksmith",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "BanjoPicker",
+     "name": "Banjo Picker",
+     "fur": "silver",
+     "count": 11,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "warriors",
+   "name": "Warriors",
+   "folder": "Warriors",
+   "types": [
+    {
+     "id": "Viking",
+     "name": "Viking",
+     "fur": "ginger",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Shieldmaiden",
+     "name": "Shieldmaiden",
+     "fur": "red",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Legionary",
+     "name": "Legionary",
+     "fur": "brindle",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Spartan",
+     "name": "Spartan",
+     "fur": "dun",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Samurai",
+     "name": "Samurai",
+     "fur": "silver",
+     "count": 9,
+     "price": 2
+    },
+    {
+     "id": "Ninja",
+     "name": "Ninja",
+     "fur": "black",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Clansman",
+     "name": "Clansman",
+     "fur": "ginger",
+     "count": 12,
+     "price": 2
+    },
+    {
+     "id": "Archer",
+     "name": "Archer",
+     "fur": "dun",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Gladiator",
+     "name": "Gladiator",
+     "fur": "red",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Musketeer",
+     "name": "Musketeer",
+     "fur": "white",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "WingedHussar",
+     "name": "Winged Hussar",
+     "fur": "black",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "Barbarian",
+     "name": "Barbarian",
+     "fur": "brindle",
+     "count": 11,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "sweets",
+   "name": "Sweet Shop",
+   "folder": "SweetShop",
+   "types": [
+    {
+     "id": "IceCream",
+     "name": "Ice Cream",
+     "fur": "brindle",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Lollipop",
+     "name": "Lollipop",
+     "fur": "ginger",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "Doughnut",
+     "name": "Doughnut",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "CandyFloss",
+     "name": "Candy Floss",
+     "fur": "pink",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Macaron",
+     "name": "Macaron",
+     "fur": "silver",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Gumball",
+     "name": "Gumball",
+     "fur": "dun",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "ChocolateBar",
+     "name": "Chocolate Bar",
+     "fur": "white",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "JellyBeans",
+     "name": "Jelly Beans",
+     "fur": "red",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "ToffeeApple",
+     "name": "Toffee Apple",
+     "fur": "silver",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "CandyCane",
+     "name": "Candy Cane",
+     "fur": "dun",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "Marshmallow",
+     "name": "Marshmallow",
+     "fur": "red",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "IrnCoo",
+     "name": "Fizzy Orange",
+     "fur": "ginger",
+     "count": 12,
+     "price": 2
+    }
+   ]
+  },
+  {
+   "id": "party",
+   "name": "Party",
+   "folder": "Party",
+   "types": [
+    {
+     "id": "BirthdayCoo",
+     "name": "Birthday Coo",
+     "fur": "ginger",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "DiscoDiva",
+     "name": "Disco Diva",
+     "fur": "black",
+     "count": 10,
+     "price": 2
+    },
+    {
+     "id": "Graduate",
+     "name": "Graduate",
+     "fur": "dun",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Bride",
+     "name": "Bride",
+     "fur": "red",
+     "count": 10,
+     "price": 2
+    },
+    {
+     "id": "Groom",
+     "name": "Groom",
+     "fur": "silver",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "BalloonBunch",
+     "name": "Balloon Bunch",
+     "fur": "white",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "ConfettiPopper",
+     "name": "Confetti Popper",
+     "fur": "brindle",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "KaraokeStar",
+     "name": "Karaoke Star",
+     "fur": "ginger",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "PinataBasher",
+     "name": "Piñata Basher",
+     "fur": "dun",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "GiftGiver",
+     "name": "Gift Giver",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "CeilidhDancer",
+     "name": "Ceilidh Dancer",
+     "fur": "white",
+     "count": 14,
+     "price": 1
+    },
+    {
+     "id": "LimboChamp",
+     "name": "Limbo Champ",
+     "fur": "brindle",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "PartyAnimal",
+     "name": "Party Animal",
+     "fur": "pink",
+     "count": 8,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "cosy",
+   "name": "Cosy Nights",
+   "folder": "CosyNights",
+   "types": [
+    {
+     "id": "Sleepyhead",
+     "name": "Sleepyhead",
+     "fur": "ginger",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "PyjamaCoo",
+     "name": "Pyjama Coo",
+     "fur": "dun",
+     "count": 11,
+     "price": 1
+    },
+    {
+     "id": "Bookworm",
+     "name": "Bookworm",
+     "fur": "brindle",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "Knitter",
+     "name": "Knitter",
+     "fur": "silver",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "TeaDrinker",
+     "name": "Tea Drinker",
+     "fur": "red",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "BubbleBath",
+     "name": "Bubble Bath",
+     "fur": "ginger",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "HotWaterBottle",
+     "name": "Hot Water Bottle",
+     "fur": "white",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "DressingGown",
+     "name": "Dressing Gown",
+     "fur": "black",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "YogaCoo",
+     "name": "Yoga Coo",
+     "fur": "dun",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "Stargazer",
+     "name": "Stargazer",
+     "fur": "white",
+     "count": 9,
+     "price": 2
+    },
+    {
+     "id": "Puzzler",
+     "name": "Puzzler",
+     "fur": "black",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "FiresideSnuggler",
+     "name": "Fireside Snuggler",
+     "fur": "brindle",
+     "count": 11,
+     "price": 2
+    }
+   ]
+  },
+  {
+   "id": "heroes",
+   "name": "Heroes",
+   "folder": "Heroes",
+   "types": [
+    {
+     "id": "CaptainThistle",
+     "name": "Captain Thistle",
+     "fur": "ginger",
+     "count": 10,
+     "price": 2
+    },
+    {
+     "id": "MightyMoo",
+     "name": "Mighty Moo",
+     "fur": "white",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "TheTartanAvenger",
+     "name": "The Tartan Avenger",
+     "fur": "black",
+     "count": 10,
+     "price": 2
+    },
+    {
+     "id": "Hoofspeed",
+     "name": "Hoofspeed",
+     "fur": "red",
+     "count": 12,
+     "price": 1
+    },
+    {
+     "id": "NightCoo",
+     "name": "Night Coo",
+     "fur": "silver",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "DoctorHaggis",
+     "name": "Doctor Haggis",
+     "fur": "brindle",
+     "count": 8,
+     "price": 1
+    },
+    {
+     "id": "IronHooves",
+     "name": "Iron Hooves",
+     "fur": "dun",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "WonderWool",
+     "name": "Wonder Wool",
+     "fur": "white",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "GaleForce",
+     "name": "Gale Force",
+     "fur": "silver",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "GreenGlen",
+     "name": "Green Glen",
+     "fur": "ginger",
+     "count": 9,
+     "price": 1
+    },
+    {
+     "id": "ProfessorPuddle",
+     "name": "Professor Puddle",
+     "fur": "black",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "TheGrazer",
+     "name": "The Grazer",
+     "fur": "dun",
+     "count": 10,
+     "price": 1
+    }
+   ]
+  },
+  {
+   "id": "tower",
+   "name": "Tartan Tower",
+   "folder": "TartanTower",
+   "types": [
+    {
+     "id": "HeatherCoo",
+     "name": "Heather Coo",
+     "fur": "heather",
+     "count": 40,
+     "price": 1
+    },
+    {
+     "id": "LochCoo",
+     "name": "Loch Coo",
+     "fur": "loch",
+     "count": 34,
+     "price": 1
+    },
+    {
+     "id": "SkyCoo",
+     "name": "Sky Coo",
+     "fur": "sky",
+     "count": 28,
+     "price": 1
+    },
+    {
+     "id": "MossCoo",
+     "name": "Moss Coo",
+     "fur": "moss",
+     "count": 22,
+     "price": 1
+    },
+    {
+     "id": "DunCoo",
+     "name": "Dun Coo",
+     "fur": "dun",
+     "count": 16,
+     "price": 1
+    },
+    {
+     "id": "GingerCoo",
+     "name": "Ginger Coo",
+     "fur": "ginger",
+     "count": 10,
+     "price": 1
+    },
+    {
+     "id": "BigRedBull",
+     "name": "Big Red Bull",
+     "fur": "red",
+     "count": 1,
+     "price": 10
+    }
+   ]
+  }
+ ]
+}
