@@ -2,7 +2,7 @@
 
 A lorry has tipped 3,251 wee Highland coos all over Hamish's shop floor. Every one has its own shelf. Pick them up, find where they live, and earn enough to buy bigger arms, a longer reach and a sheepdog whistle on the way.
 
-**[Download it for Mac, Windows or Linux](https://github.com/nearbycoder/sort-them-highlands/releases/latest)** · **[Watch the trailer](https://nearbycoder.github.io/sort-them-highlands/#trailer)** · **[Website](https://nearbycoder.github.io/sort-them-highlands/)**
+**[Play it in your browser](https://nearbycoder.github.io/sort-them-highlands/#play)** · **[Download it for Mac, Windows or Linux](https://github.com/nearbycoder/sort-them-highlands/releases/latest)** · **[Watch the trailer](https://nearbycoder.github.io/sort-them-highlands/#trailer)** · **[Website](https://nearbycoder.github.io/sort-them-highlands/)**
 
 It is free and open source. If you enjoy it, you can [buy me a coffee](https://buymeacoffee.com/nearbycoder).
 
@@ -65,16 +65,16 @@ Hamish's lines are read from the scripts, so change a line in `Props/Hamish.cs` 
 
 ## Release a version
 
-Build on the Mac with **Highlands > 3. Build Mac app** and **3. Build Windows** and **3. Build Linux**, or build all three and pack the Windows and Linux ones with `build/unity.sh Highlands.EditorTools.Build.Release`. The Mac app is signed and notarized with `macos/release.sh`, using a notarytool keychain profile or an App Store Connect API key:
+Build on the Mac with **Highlands > 3. Build Mac app**, **3. Build Windows**, **3. Build Linux** and **3. Build Web**, or build all four and pack them with `build/unity.sh Highlands.EditorTools.Build.Release`. The Mac app is signed and notarized with `macos/release.sh`, using a notarytool keychain profile or an App Store Connect API key:
 
 ```sh
 export MAC_SIGN_IDENTITY='Developer ID Application: Your Name (TEAMID)'
 bash macos/release.sh 'build/Sort Them Highlands.app' build/mac-dist --keychain-profile YOUR_PROFILE
 # or: ... build/mac-dist --key AuthKey_XXXX.p8 --key-id XXXX --issuer YOUR-ISSUER-ID
-gh release create v1.1 build/mac-dist/SortThemHighlands-Mac.{dmg,zip} build/SortThemHighlands-{Windows.zip,Linux.tar.gz}
+gh release create v1.1 build/mac-dist/SortThemHighlands-Mac.{dmg,zip} build/SortThemHighlands-{Windows.zip,Linux.tar.gz,Web.zip}
 ```
 
-The website publishes itself from `site/` whenever it changes on `main`, with the trailer from the `trailer` release.
+The website publishes itself from `site/` whenever it changes on `main` or a version is released. It plays the browser version from the latest release and the trailer from the `trailer` release. The browser version keeps its save in the browser's storage for the site, saves every 15 seconds and whenever it is paused or put away, and loads one tune at a time to save memory.
 
 ## Licence
 

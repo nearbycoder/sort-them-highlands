@@ -1,4 +1,4 @@
-# Publishes the website from site/, with the trailer from the "trailer" release.
+# Publishes the website from site/ on main, with the browser version from the latest release and the trailer from the "trailer" one.
 name: Publish the website
 on:
   push:
@@ -17,6 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main   # a release runs on its tag, which may be older than main
+      - name: Add the game
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release download -p SortThemHighlands-Web.zip; then unzip -q SortThemHighlands-Web.zip -d site/play; else echo "::warning::No browser version in the latest release"; fi
       - name: Add the trailer
         env:
           GH_TOKEN: ${{ github.token }}

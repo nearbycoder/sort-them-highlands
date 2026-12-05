@@ -55,27 +55,32 @@ namespace Highlands.EditorTools
         public static void Mac() => Player(BuildTarget.StandaloneOSX, "Sort Them Highlands.app");
         [MenuItem("Highlands/3. Build Windows")]
         public static void Windows() => Player(BuildTarget.StandaloneWindows64, "Windows/Sort Them Highlands.exe");
+        /// <summary>The browser version, for the website's play/ folder.</summary>
+        [MenuItem("Highlands/3. Build Web")]
+        public static void Web()
+        {
+            Audio();
+            PlayerSettings.WebGL.template = "PROJECT:Highlands";
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback = true; // plain file hosts such as GitHub Pages send no headers for it
+            PlayerSettings.WebGL.threadsSupport = false;
+            PlayerSettings.WebGL.dataCaching = true;
+            PlayerSettings.WebGL.initialMemorySize = 256;
+            PlayerSettings.WebGL.powerPreference = WebGLPowerPreference.HighPerformance;
+            PlayerSettings.WebGL.nameFilesAsHashes = false;
+            Player(BuildTarget.WebGL, "Web");
+        }
         [MenuItem("Highlands/3. Build Linux")]
         public static void Linux() => Player(BuildTarget.StandaloneLinux64, "Linux/SortThemHighlands/SortThemHighlands.x86_64");
-        /// <summary>Every download, then the Windows zip and the Linux tarball ready to upload.</summary>
+        /// <summary>Every download, then the Windows and web zips and the Linux tarball ready to upload.</summary>
         public static void Release()
         {
             Mac();
             Windows();
             Linux();
-            string zip = Out("SortThemHighlands-Windows.zip");
-            File.Delete(zip);
-            var dir = new DirectoryInfo(Out("Windows"));
-            using var a = System.IO.Compression.ZipFile.Open(zip, System.IO.Compression.ZipArchiveMode.Create);
-            foreach (var f in dir.GetFiles("*", SearchOption.AllDirectories))
-            {
-                string rel = Path.GetRelativePath(dir.FullName, f.FullName);
-                if (rel.Contains("DoNotShip")) continue;
-                using var to = a.CreateEntry("Sort Them Highlands/" + rel.Replace('\\', '/')).Open();
-                using var from = f.OpenRead();
-                from.CopyTo(to);
-            }
-            Debug.Log($"HIGHLANDS zipped {zip}");
+            Web();
+            Zip("Windows", "SortThemHighlands-Windows.zip", "Sort Them Highlands/");
+            Zip("Web", "SortThemHighlands-Web.zip", "");
             // tar keeps the Linux game's executable bit, which a zip made here would lose
             string tgz = Out("SortThemHighlands-Linux.tar.gz");
             var psi = new System.Diagnostics.ProcessStartInfo("tar",
@@ -85,13 +90,29 @@ namespace Highlands.EditorTools
             tar.WaitForExit();
             Debug.Log($"HIGHLANDS packed {tgz}, tar exit {tar.ExitCode}");
         }
+        static void Zip(string folder, string name, string inside)
+        {
+            string zip = Out(name);
+            File.Delete(zip);
+            var dir = new DirectoryInfo(Out(folder));
+            using var a = System.IO.Compression.ZipFile.Open(zip, System.IO.Compression.ZipArchiveMode.Create);
+            foreach (var f in dir.GetFiles("*", SearchOption.AllDirectories))
+            {
+                string rel = Path.GetRelativePath(dir.FullName, f.FullName);
+                if (rel.Contains("DoNotShip")) continue;
+                using var to = a.CreateEntry(inside + rel.Replace('\\', '/')).Open();
+                using var from = f.OpenRead();
+                from.CopyTo(to);
+            }
+            Debug.Log($"HIGHLANDS zipped {zip}");
+        }
         static string Out(string name) => Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "../../build")), name);
         static void Player(BuildTarget t, string name)
         {
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
             string path = Out(name);
             Directory.CreateDirectory(Path.GetDirectoryName(path));
-            var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { ScenePath }, locationPathName = path, target = t, targetGroup = BuildTargetGroup.Standalone });
+            var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { ScenePath }, locationPathName = path, target = t, targetGroup = BuildPipeline.GetBuildTargetGroup(t) });
             Debug.Log($"HIGHLANDS build {t} {r.summary.result} {r.summary.totalSize / 1048576} MB, {r.summary.totalErrors} errors");
             if (r.summary.result != BuildResult.Succeeded && Application.isBatchMode) EditorApplication.Exit(3);
         }
@@ -134,15 +155,30 @@ namespace Highlands.EditorTools
                 var ai = (AudioImporter)AssetImporter.GetAtPath(p);
                 bool music = p.Contains("/Music/") || p.Contains("/Score/"), amb = p.Contains("amb_shop");
                 var s = ai.defaultSampleSettings;
-                string was = EditorJsonUtility.ToJson(ai) + s.loadType + s.quality;
+                string was = EditorJsonUtility.ToJson(ai) + s.loadType + s.quality + Web(ai);
                 s.loadType = music ? AudioClipLoadType.Streaming : amb ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
                 s.compressionFormat = AudioCompressionFormat.Vorbis;
                 s.quality = music ? .55f : .7f;
                 ai.defaultSampleSettings = s;
                 ai.forceToMono = !music;
                 ai.loadInBackground = music;
-                if (EditorJsonUtility.ToJson(ai) + s.loadType + s.quality != was) ai.SaveAndReimport();
+                // Browsers can't stream: a tune is held compressed, loaded when the record player reaches it, and let go after.
+                if (music)
+                {
+                    var w = s;
+                    w.loadType = AudioClipLoadType.CompressedInMemory;
+                    w.compressionFormat = AudioCompressionFormat.AAC;
+                    w.preloadAudioData = false;
+                    ai.SetOverrideSampleSettings("WebGL", w);
+                }
+                if (EditorJsonUtility.ToJson(ai) + s.loadType + s.quality + Web(ai) != was) ai.SaveAndReimport();
             }
+        }
+        static string Web(AudioImporter ai)
+        {
+            if (!ai.ContainsSampleSettingsOverride("WebGL")) return "";
+            var w = ai.GetOverrideSampleSettings("WebGL");
+            return $"{w.loadType}{w.compressionFormat}{w.preloadAudioData}";
         }
         static void Textures()
         {
@@ -154,9 +190,10 @@ namespace Highlands.EditorTools
                     Debug.LogWarning("HIGHLANDS missing " + p);
                     return;
                 }
-                string was = EditorJsonUtility.ToJson(t);
+                string Now() => EditorJsonUtility.ToJson(t) + EditorJsonUtility.ToJson(t.GetPlatformTextureSettings("WebGL"));
+                string was = Now();
                 f(t);
-                if (EditorJsonUtility.ToJson(t) != was) t.SaveAndReimport();
+                if (Now() != was) t.SaveAndReimport();
             }
             foreach (var f in Directory.GetFiles("Assets/Textures", "*.png"))
                 T(f, t =>
@@ -183,6 +220,13 @@ namespace Highlands.EditorTools
                              t.npotScale = TextureImporterNPOTScale.None;
                              t.maxTextureSize = 1024;
                              t.textureCompression = TextureImporterCompression.CompressedHQ;
+                             // drawn at a hundred pixels or so: the browser version downloads them smaller
+                             var w = t.GetPlatformTextureSettings("WebGL");
+                             w.overridden = true;
+                             w.maxTextureSize = dir.EndsWith("CooIcons") ? 128 : 256;
+                             w.textureCompression = TextureImporterCompression.CompressedHQ;
+                             w.format = TextureImporterFormat.Automatic;
+                             t.SetPlatformTextureSettings(w);
                          });
             // UI frames and key glyphs: crisp, uncompressed, no mips (they're drawn at about their own size)
             foreach (var dir in new[] { "Assets/UI/Art", "Assets/Resources/Keys" })
@@ -356,7 +400,7 @@ namespace Highlands.EditorTools
                 im.importTangents = ModelImporterTangents.None;
                 im.isReadable = false;
                 im.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
-                im.meshCompression = ModelImporterMeshCompression.Off;
+                im.meshCompression = ModelImporterMeshCompression.Low;   // a fraction of a millimetre on a coo, and a much smaller download
                 im.importBlendShapes = false;
                 foreach (var m in mats)
                     if (!m.Key.StartsWith("FX_"))
@@ -485,7 +529,7 @@ namespace Highlands.EditorTools
             QualitySettings.SetQualityLevel(QualitySettings.names.Length - 1);
             PlayerSettings.companyName = "Wee Fold Studio";
             PlayerSettings.productName = "Sort Them Highlands";
-            PlayerSettings.bundleVersion = "1.0";
+            PlayerSettings.bundleVersion = "1.1";
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, "com.weefold.sortthemhighlands");
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.runInBackground = true;

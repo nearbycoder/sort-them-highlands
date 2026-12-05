@@ -52,6 +52,7 @@ namespace Highlands
             if (title != null) panel.El("ribbon").Text(title, "rt");
             UnityEngine.Cursor.lockState = CursorLockMode.None;
             UnityEngine.Cursor.visible = true;
+            hadLock = false;
             return panel;
         }
         void Pause(bool on)
@@ -69,6 +70,7 @@ namespace Highlands
             Pause(false);
             back = null;
             In.Hush();
+            hadLock = false;   // a browser may only hand the mouse back on the next click
             if (Flow.I && Flow.I.Playing)
             {
                 UnityEngine.Cursor.lockState = CursorLockMode.Locked;
@@ -115,6 +117,7 @@ namespace Highlands
         public void PauseMenu()
         {
             Pause(true);
+            if (Game.Web) Game.I.SaveNow();   // a paused tab is often a tab about to be closed
             var p = Panel("small", "Paused");
             var g = Game.I;
             var st = p.El("row stats3");
@@ -294,7 +297,7 @@ namespace Highlands
                 }
                 default:
                 {
-                    if (!Application.isMobilePlatform)
+                    if (!Application.isMobilePlatform && !Game.Web)
                     {
                         Choice("Window", new[] { "Windowed", "Fullscreen" }, Screen.fullScreen ? 1 : 0,
                                i =>
@@ -333,8 +336,11 @@ namespace Highlands
                             adjust[rw] = Go;
                         }
                     }
-                    Choice("Frame rate cap", Settings.CapNames, Settings.Cap, i => Settings.Cap = i);
-                    Choice("V-Sync", offOn, Settings.VSync ? 1 : 0, i => Settings.VSync = i == 1, "Stops tearing; follows the screen's refresh");
+                    if (!Game.Web)   // a browser draws in time with the screen whatever these say
+                    {
+                        Choice("Frame rate cap", Settings.CapNames, Settings.Cap, i => Settings.Cap = i);
+                        Choice("V-Sync", offOn, Settings.VSync ? 1 : 0, i => Settings.VSync = i == 1, "Stops tearing; follows the screen's refresh");
+                    }
                     SliderRow("Field of view", 60, 100, Settings.Fov, f => Settings.Fov = Mathf.Round(f), f => Mathf.Round(f) + "°", step: 1);
                     Choice("Text size", Settings.Sizes, Settings.UiSize, i => Settings.UiSize = i);
                     Choice("Show FPS", offOn, Settings.ShowFps ? 1 : 0, i => Settings.ShowFps = i == 1);
@@ -630,6 +636,15 @@ namespace Highlands
                 return;
             }
             if (!Flow.I.Playing || Ending.Running) return;
+            // A browser gives the mouse back on Escape without passing the key on, so losing it pauses the game there.
+            bool locked = UnityEngine.Cursor.lockState == CursorLockMode.Locked;
+            if (Game.Web && hadLock && !locked && !Game.Testing)
+            {
+                hadLock = false;
+                PauseMenu();
+                return;
+            }
+            hadLock = locked;
             if (In.EscDown) PauseMenu();
             else if (In.TabDown) Upgrades();
             // clicking back into the window takes the mouse again
@@ -641,6 +656,7 @@ namespace Highlands
                 In.Hush();
             }
         }
+        bool hadLock;
         void OnApplicationFocus(bool f)
         {
             if (!f && Flow.I && Flow.I.Playing && !Open && !Game.Testing && !Application.isEditor) PauseMenu();

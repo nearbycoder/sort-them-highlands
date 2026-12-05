@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>{{{ PRODUCT_NAME }}}</title>
+<link rel="icon" href="TemplateData/icon.png">
+<style>
+  @font-face { font-family: Fredoka; src: url(TemplateData/Fredoka.woff2) format('woff2'); font-weight: 600; }
+  html, body { margin: 0; height: 100%; background: #3a2418; overflow: hidden; overscroll-behavior: none; }
+  #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; background: #3a2418; }
+  #load { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; color: #fff6e0;
+          font: 600 18px/1.4 Fredoka, ui-rounded, system-ui, sans-serif; background: radial-gradient(circle at 50% 38%, #9a3a2c, #3a2418 72%);
+          transition: opacity .5s; text-align: center; padding: 20px; }
+  #load.done { opacity: 0; pointer-events: none; }
+  #load img { width: min(560px, 78vw); filter: drop-shadow(0 18px 30px rgba(0,0,0,.45)); animation: bob 3s ease-in-out infinite; }
+  #bar { width: min(420px, 72vw); height: 18px; border-radius: 9px; background: rgba(0,0,0,.35); overflow: hidden; border: 3px solid rgba(255,255,255,.14); }
+  #fill { height: 100%; width: 2%; border-radius: 9px; background: linear-gradient(#f5cd62, #d99a22); transition: width .25s; }
+  #note { min-height: 1.4em; opacity: .9; max-width: 560px; }
+  #note button { font: inherit; margin-top: 14px; padding: 10px 22px; border: 0; border-radius: 999px; background: #e8b23a; color: #3a2418; cursor: pointer; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { #load img { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load"><img src="TemplateData/logo.webp" alt="Sort Them Highlands"><div id="bar"><div id="fill"></div></div><div id="note">Tipping 3,251 wee coos onto the shop floor</div></div>
+<script>
+  const canvas = document.getElementById('unity-canvas'), load = document.getElementById('load'), fill = document.getElementById('fill'), note = document.getElementById('note');
+  const touchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+  const config = {
+    dataUrl: 'Build/{{{ DATA_FILENAME }}}',
+    frameworkUrl: 'Build/{{{ FRAMEWORK_FILENAME }}}',
+#if USE_THREADS
+    workerUrl: 'Build/{{{ WORKER_FILENAME }}}',
+#endif
+#if USE_WASM
+    codeUrl: 'Build/{{{ CODE_FILENAME }}}',
+#endif
+    streamingAssetsUrl: 'StreamingAssets', companyName: {{{ JSON.stringify(COMPANY_NAME) }}}, productName: {{{ JSON.stringify(PRODUCT_NAME) }}}, productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+    autoSyncPersistentDataPath: true,   // the save is written to the browser's storage as soon as the game writes it
+    disabledCanvasEvents: ['contextmenu', 'dragstart'],   // the right mouse button throws
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+    showBanner: (m, t) => { if (t === 'error') fail(m); else console.warn(m); },
+  };
+  function fail(m) { note.textContent = m || 'The game could not start in this browser. The desktop version is a free download.'; fill.style.background = '#8d7a6c'; }
+  function start() {
+    note.textContent = 'Tipping 3,251 wee coos onto the shop floor';
+    const s = document.createElement('script');
+    s.src = 'Build/{{{ LOADER_FILENAME }}}';
+    s.onload = () => createUnityInstance(canvas, config, p => { fill.style.width = Math.max(2, p * 100) + '%'; if (p > .89) note.textContent = 'Almost there'; })
+      .then(u => { window.game = u; load.classList.add('done'); canvas.focus(); setTimeout(() => load.remove(), 700); }).catch(e => fail(String(e)));
+    s.onerror = () => fail('The game files could not be loaded. Check your connection and try again.');
+    document.body.appendChild(s);
+  }
+  if (!document.createElement('canvas').getContext('webgl2'))
+    fail('This browser does not support WebGL 2, which the game needs. Try a current version of Chrome, Edge, Firefox or Safari.');
+  else if (touchOnly) {
+    // the shop is sorted with a keyboard and mouse or a controller, and the download is big
+    note.innerHTML = 'Sort Them Highlands needs a keyboard and mouse or a controller, and is a big download.<br><button type="button">Load it anyway</button>';
+    note.querySelector('button').onclick = start;
+  } else start();
+
+  // Keep Tab, space and the arrow keys for the game, keep the mouse wheel off the page, and take the keyboard back after a click.
+  addEventListener('keydown', e => { if (['Tab', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault(); });
+  canvas.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+  canvas.addEventListener('pointerdown', () => canvas.focus());
+
+  // A tab can be closed or put away at any moment, so save the shop then too.
+  const save = () => { try { window.game && game.SendMessage('Systems', 'SaveNow'); } catch (e) {} };
+  addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+  addEventListener('pagehide', save);
+</script>
+</body>
+</html>

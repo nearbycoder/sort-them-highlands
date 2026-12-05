@@ -51,6 +51,7 @@ namespace Highlands
         void Awake()
         {
             I = this;
+            if (Web) autosave = 15;
             Layers.Setup();
             Catalogue.Load();
             Shelved = new int[Catalogue.Types.Length];
@@ -181,20 +182,39 @@ namespace Highlands
             autosave -= Time.unscaledDeltaTime;
             if (autosave < 0 && S.started && !Paused)
             {
-                autosave = 60;
-                Save();
+                // a browser tab can close without a word, so the web version saves every 15 seconds and says so once a minute
+                autosave = Web ? 15 : 60;
+                Save(Web && ++quietSaves % 4 != 0);
             }
         }
         float autosave = 60;
+        int quietSaves;
+        /// <summary>The browser version. Its save lives in the browser's storage for this page.</summary>
+        public static bool Web => Application.platform == RuntimePlatform.WebGLPlayer;
         void OnApplicationQuit()
         {
             if (S.started && !Testing) Save();
+        }
+        /// <summary>Phones and browsers can stop the game without quitting it, so save as soon as it goes to the background.</summary>
+        void OnApplicationPause(bool away)
+        {
+            if (away && Web) SaveNow();
+        }
+        void OnApplicationFocus(bool here)
+        {
+            if (!here && Web) SaveNow();
+        }
+        /// <summary>A quiet save, if a game is going. The web page calls this when the tab is hidden or closed.</summary>
+        public void SaveNow()
+        {
+            if (S.started && !Testing && Flow.I && Flow.I.Playing) Save(true);
         }
 
         // ---- save ------------------------------------------------------------------------
         public static bool HasSave => File.Exists(SavePath);
         public event Action Saving;
-        public void Save()
+        public void Save() => Save(false);
+        public void Save(bool quiet)
         {
             if (Testing && !Application.isEditor && SavePath.EndsWith("save.json")) return;
             Saving?.Invoke();
@@ -209,7 +229,7 @@ namespace Highlands
             File.WriteAllText(tmp, JsonUtility.ToJson(S));
             if (File.Exists(SavePath)) File.Delete(SavePath);
             File.Move(tmp, SavePath);
-            Hud.I?.Saved();
+            if (!quiet) Hud.I?.Saved();
         }
         /// <summary>Reads the save into S and the shelf counts. The world places the coos from it afterwards.</summary>
         public bool Load()

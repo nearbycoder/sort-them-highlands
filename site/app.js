@@ -50,6 +50,18 @@ const seen = new IntersectionObserver(l => l.forEach(({ target: v, isIntersectin
 document.querySelectorAll('.shop video').forEach(v => seen.observe(v));
 if (still) document.querySelector('.sky').pause();
 
+// The game, in the page.
+$('start').onclick = () => {
+  if (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) return location.assign('play/'); // a phone or tablet needs the whole screen
+  const f = Object.assign(document.createElement('iframe'), { src: 'play/', title: 'Sort Them Highlands', allow: 'fullscreen; gamepad; autoplay' });
+  $('screen').replaceChildren(f);
+  const b = Object.assign(document.createElement('button'), { className: 'btn quiet full', type: 'button', textContent: 'Full screen' });
+  b.onclick = () => { f.requestFullscreen?.(); f.focus(); };
+  if (f.requestFullscreen) $('screen').after(b);
+  $('screen').scrollIntoView({ block: 'center' });
+  f.onload = () => f.focus();
+};
+
 // Hamish says hello.
 $('voice').onclick = () => {
   const a = $('hello');

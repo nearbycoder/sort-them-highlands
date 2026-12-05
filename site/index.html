@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sort Them Highlands: a free, cosy sorting game</title>
-<meta name="description" content="A lorry has tipped 3,251 wee Highland coos all over Hamish's shop floor. Every one has its own shelf. A free, cosy sorting game for Mac, Windows and Linux.">
+<meta name="description" content="A lorry has tipped 3,251 wee Highland coos all over Hamish's shop floor. Every one has its own shelf. A free, cosy sorting game for your browser, Mac, Windows and Linux.">
 <meta name="theme-color" content="#7a1f1a">
 <meta property="og:title" content="Sort Them Highlands">
 <meta property="og:description" content="3,251 wee Highland coos, 296 shelves and one very tidy shop. Free for everyone.">
@@ -22,13 +22,14 @@
 <header class="hero">
   <video class="sky" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <nav>
-    <a href="#trailer">Trailer</a><a href="#game">Game</a><a href="#hamish">Hamish</a><a href="#download">Download</a><a href="https://github.com/nearbycoder/sort-them-highlands">GitHub</a><a class="cup" href="https://buymeacoffee.com/nearbycoder">Buy me a coffee</a>
+    <a href="#trailer">Trailer</a><a href="#play">Play</a><a href="#game">Game</a><a href="#hamish">Hamish</a><a href="#download">Download</a><a href="https://github.com/nearbycoder/sort-them-highlands">GitHub</a><a class="cup" href="https://buymeacoffee.com/nearbycoder">Buy me a coffee</a>
   </nav>
   <div class="pitch">
     <h1><img src="img/logo.webp" width="1300" height="650" alt="Sort Them Highlands"></h1>
     <p>A lorry has tipped 3,251 wee Highland coos all over the shop floor. Every one has its own shelf.</p>
     <div class="go">
-      <a class="btn big" id="get" href="#download">Download it free</a>
+      <a class="btn big" href="#play">Play in your browser</a>
+      <a class="btn big gold" id="get" href="#download">Download it free</a>
       <a class="btn big quiet" href="#trailer">Watch the trailer</a>
     </div>
   </div>
@@ -40,6 +41,15 @@
 <section class="cosy" id="trailer">
   <p class="left"><b id="left">3,251</b> <span id="say">wee coos to sort. Click one.</span></p>
   <video class="film" controls preload="none" playsinline poster="media/trailer.jpg" src="trailer.mp4"></video>
+</section>
+
+<section class="play" id="play">
+  <h2>Play it right here</h2>
+  <div class="screen" id="screen">
+    <img src="media/play.jpg" alt="Hamish's shop, with the heap of coos in the middle of the floor" loading="lazy">
+    <button class="btn big" id="start" type="button">Play now</button>
+  </div>
+  <p id="playnote">A 100 MB download. Your shop saves itself in this browser, so you can come back to it later. Use a keyboard and mouse or a controller. <a href="play/">Open it in its own tab</a></p>
 </section>
 
 <section class="shop" id="game">
@@ -72,7 +82,7 @@
 
 <section class="get" id="download">
   <h2>Download it free</h2>
-  <p>No adverts, no account and nothing to buy. Plays with a keyboard and mouse or a controller.</p>
+  <p>No adverts, no account and nothing to buy. The download runs more smoothly than the browser version, and plays with a keyboard and mouse or a controller.</p>
   <ul>
     <li data-os="mac"><h3>Mac</h3><a class="btn" href="https://github.com/nearbycoder/sort-them-highlands/releases/latest/download/SortThemHighlands-Mac.dmg">Download for Mac</a>
       <p>For Apple silicon and Intel. Open the disk image and drag <b>Sort Them Highlands</b> into <b>Applications</b>.</p></li>

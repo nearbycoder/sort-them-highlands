@@ -72,6 +72,18 @@ main > section { padding: clamp(56px, 8vw, 100px) 16px; }
 .film { width: min(1120px, 100%); margin: 10px auto 0; border-radius: var(--round); background: #000; aspect-ratio: 16 / 9;
         box-shadow: 0 0 0 8px var(--paper), 0 0 0 12px var(--wood), 0 30px 60px rgba(58, 36, 24, .35); }
 
+.play { text-align: center; background: var(--green); color: #f3ead6; }
+.play h2 { color: var(--gold); }
+.play > p { max-width: 640px; margin: 0 auto; color: #e2d6bd; }
+.play > p a { color: #fff; }
+.screen { position: relative; aspect-ratio: 16 / 9; width: min(100%, 1120px, 82svh * 16 / 9); margin: 18px auto 24px; border-radius: var(--round); overflow: clip; background: #2b1a10;
+          display: grid; place-items: center; box-shadow: 0 0 0 8px var(--paper), 0 0 0 12px var(--wood), 0 30px 60px rgba(0, 0, 0, .35); }
+.screen img, .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.screen img { filter: brightness(.8); }
+.screen .btn { position: relative; }
+.full { margin: 0 0 22px; }
+.play .btn.quiet { color: var(--ink); }
+
 .shop { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; max-width: 1180px; margin: 0 auto;
         background: none; }
 .shop figure { margin: 0; background: var(--paper); border-radius: var(--round); overflow: hidden; box-shadow: 0 14px 30px rgba(58, 36, 24, .15); }
@@ -113,6 +125,7 @@ footer p { margin: 0 0 .5em; }
   .pitch { padding-bottom: 180px; }
   .shelf { bottom: 124px; }
   .coo { width: 74px; margin-left: -37px; }
+  .screen { aspect-ratio: 4 / 3; }
   nav { gap: 4px 14px; }
   nav a { font-size: 16px; }
 }

@@ -138,10 +138,22 @@ namespace Highlands
         void Begin()
         {
             music.Stop();
+            var was = music.clip;
             if (!MusicOn) return;
             music.clip = tracks[track];
             music.time = 0;
-            music.Play();
+            // a browser unpacks a whole tune into memory, so there only the one on the record player stays loaded
+            if (Game.Web && was && was != music.clip) was.UnloadAudioData();
+            waiting = !Ready(music.clip);
+            if (!waiting) music.Play();
+        }
+        bool waiting;
+        static bool Ready(AudioClip c)
+        {
+            if (!Game.Web) return true;   // elsewhere the tunes stream
+            if (c.loadState == AudioDataLoadState.Loaded) return true;
+            if (c.loadState == AudioDataLoadState.Unloaded) c.LoadAudioData();
+            return c.loadState == AudioDataLoadState.Failed;   // play nothing rather than wait for ever
         }
         /// <summary>The recorded line for this text, if there is one: Resources/Voice/v_{FNV-1a of the UTF-8 text}.</summary>
         public static string VoiceKey(string text)
@@ -181,7 +193,12 @@ namespace Highlands
                     if (l.Value.volume <= 0) l.Value.Stop();
                 }
             if (tracks.Length == 0) return;
-            if (MusicOn && !music.isPlaying && music.clip != null && Application.isFocused)
+            if (waiting && Ready(music.clip))
+            {
+                waiting = false;
+                music.Play();
+            }
+            if (MusicOn && !waiting && !music.isPlaying && music.clip != null && Application.isFocused)
             {
                 track = (track + 1) % tracks.Length;   // the record runs out: the next one drops
                 Begin();

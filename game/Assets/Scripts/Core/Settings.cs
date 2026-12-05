@@ -36,6 +36,7 @@ namespace Highlands
         public static int Detect()
         {
             if (Application.isMobilePlatform) return SystemInfo.systemMemorySize > 7000 ? 1 : 0;
+            if (Game.Web) return 0;   // a browser runs the game on one thread and can't tell us what graphics card it has
             int vram = SystemInfo.graphicsMemorySize;
             string gpu = SystemInfo.graphicsDeviceName.ToLowerInvariant();
             bool integrated = gpu.Contains("intel") && !gpu.Contains("arc") || gpu.Contains("vega") && !gpu.Contains("rx") || gpu.Contains("radeon graphics");
@@ -111,7 +112,7 @@ namespace Highlands
         /// (a -screen-fullscreen on the command line, as the tests use, still wins).</summary>
         static void Window()
         {
-            if (Application.isMobilePlatform || Application.isEditor || Application.isBatchMode) return;
+            if (Application.isMobilePlatform || Application.isEditor || Application.isBatchMode || Game.Web) return;   // the page decides the size in a browser
             if (System.Array.Exists(System.Environment.GetCommandLineArgs(), a => a.StartsWith("-screen-"))) return;
             if (Windowed)
             {
@@ -137,7 +138,7 @@ namespace Highlands
             var cam = Camera.main;
             QualitySettings.lodBias = Detail * 1.4f;
             QualitySettings.vSyncCount = VSync && !Game.Testing ? 1 : 0;
-            Application.targetFrameRate = Game.Testing ? -1 : Caps[Cap];
+            Application.targetFrameRate = Game.Testing || Game.Web ? -1 : Caps[Cap];   // a browser draws when the screen is ready
             QualitySettings.shadows = UnityEngine.ShadowQuality.All;
             // a slow machine runs the heap in slow motion rather than piling up physics steps it can't catch up on
             Time.maximumDeltaTime = q == 0 ? .1f : .15f;
