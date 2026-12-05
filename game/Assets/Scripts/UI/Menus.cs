@@ -47,6 +47,7 @@ namespace Highlands
             Current = null;
             onPoint.Clear();
             panel = layer.El("panel " + cls);
+            Screens.Fit(panel, cls.Contains("title"));
             var pp = panel;
             pp.schedule.Execute(() => pp.AddToClassList("in")).StartingIn(16);
             if (title != null) panel.El("ribbon").Text(title, "rt");
@@ -341,7 +342,7 @@ namespace Highlands
                         Choice("Frame rate cap", Settings.CapNames, Settings.Cap, i => Settings.Cap = i);
                         Choice("V-Sync", offOn, Settings.VSync ? 1 : 0, i => Settings.VSync = i == 1, "Stops tearing; follows the screen's refresh");
                     }
-                    SliderRow("Field of view", 60, 100, Settings.Fov, f => Settings.Fov = Mathf.Round(f), f => Mathf.Round(f) + "°", step: 1);
+                    SliderRow("Field of view", 50, 100, Settings.Fov, f => Settings.Fov = Mathf.Round(f), f => Mathf.Round(f) + "°", step: 1);
                     Choice("Text size", Settings.Sizes, Settings.UiSize, i => Settings.UiSize = i);
                     Choice("Show FPS", offOn, Settings.ShowFps ? 1 : 0, i => Settings.ShowFps = i == 1);
                     break;

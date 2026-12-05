@@ -12,6 +12,9 @@ namespace Highlands
         public GameObject[] legends;
         public GameObject weeYou, hamish, bagpipes, bell, coin;
         public Material glow, beam, labelGold;
+        /// <summary>Each model folded into one mesh for one material (Editor/CooMerge.cs), by the same index; null where there isn't one.</summary>
+        public Mesh[] lod0, lod1;
+        public Material cooMaterial;
 
         Dictionary<string, int> at;
         public int Find(string key)

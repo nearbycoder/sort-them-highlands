@@ -18,7 +18,8 @@ namespace Highlands
               goalText;
         readonly VisualElement[] abBox = new VisualElement[3], abFill = new VisualElement[3], abLock = new VisualElement[3];
         readonly Label[] abTime = new Label[3];
-        bool dirty = true, lastPad;
+        bool dirty = true;
+        int lastPad = -1;
         string typeText;
         float typeStart, typeDur;
         float bigUntil, speechUntil, achUntil, savedUntil, noteUntil, gainUntil, hintsUntil, selUntil, flashA;
@@ -147,6 +148,9 @@ namespace Highlands
         public void Dirty() => dirty = true;
         /// <summary>The in-game layer, for other pieces of HUD (the tutorial's card).</summary>
         public VisualElement Layer => hud;
+        /// <summary>The hotbar slot for the i-th group in your arms, for tapping.</summary>
+        public VisualElement Slot(int i) => hotbar != null && i < hotbar.childCount ? hotbar[i] : null;
+        public VisualElement Ability(int i) => abBox[i];
         public bool Talking => speech.ClassListContains("in");
         public void ShowHud(bool on) => hud.Show(on);
 
@@ -299,9 +303,10 @@ namespace Highlands
         void Update()
         {
             if (!Game.I) return;
-            if (In.Pad != lastPad)
+            if (In.Device != lastPad)
             {
-                lastPad = In.Pad;
+                lastPad = In.Device;
+                Root.EnableInClassList("touch", In.Touch);
                 lastPrompt = "";
                 BuildHints();
                 for (int i = 0; i < 3; i++)

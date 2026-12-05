@@ -71,17 +71,23 @@ namespace Highlands
         public static void Show(this VisualElement e, bool on) => e.EnableInClassList("hide", !on);
 
         // ---- key glyphs -------------------------------------------------------------------------------
-        static readonly Dictionary<string, (string kb, string pad)> glyphs = new Dictionary<string, (string, string)>
+        // keyboard and mouse, controller, and the on-screen touch buttons (which are drawn by art/touch_art.py)
+        static readonly Dictionary<string, (string kb, string pad, string touch)> glyphs = new Dictionary<string, (string, string, string)>
         {
-            ["LMB"] = ("k_lmb", "p_rt"), ["RMB"] = ("k_rmb", "p_lt"), ["SCROLL"] = ("k_scroll", "p_rb"), ["E"] = ("k_e", "p_x"), ["Q"] = ("k_q", "p_b"),
-            ["SHIFT"] = ("k_shift", "p_l3"), ["CROUCH"] = ("k_ctrl", "p_r3"), ["SPACE"] = ("k_space", "p_a"), ["ESC"] = ("k_esc", "p_menu"),
-            ["TAB"] = ("k_tab", "p_view"), ["1"] = ("k_1", "p_left"), ["2"] = ("k_2", "p_up"), ["3"] = ("k_3", "p_right"),
+            ["LMB"] = ("k_lmb", "p_rt", "t_tap"), ["RMB"] = ("k_rmb", "p_lt", "t_throw"), ["SCROLL"] = ("k_scroll", "p_rb", "t_swap"),
+            ["E"] = ("k_e", "p_x", "t_tap"), ["Q"] = ("k_q", "p_b", "t_drop"), ["SHIFT"] = ("k_shift", "p_l3", "t_run"),
+            ["CROUCH"] = ("k_ctrl", "p_r3", "t_crouch"), ["SPACE"] = ("k_space", "p_a", "t_jump"), ["ESC"] = ("k_esc", "p_menu", "t_pause"),
+            ["TAB"] = ("k_tab", "p_view", "t_upgrade"), ["1"] = ("k_1", "p_left", "t_tap"), ["2"] = ("k_2", "p_up", "t_tap"), ["3"] = ("k_3", "p_right", "t_tap"),
+            ["GRAB"] = ("k_lmb", "p_rt", "t_grab"),
         };
         static readonly Dictionary<string, Texture2D> keyTex = new Dictionary<string, Texture2D>();
         public static Texture2D Glyph(string token)
         {
             if (!glyphs.TryGetValue(token, out var g)) return null;
-            string n = In.Pad ? g.pad : g.kb;
+            return Key(In.Touch ? g.touch : In.Pad ? g.pad : g.kb);
+        }
+        public static Texture2D Key(string n)
+        {
             if (!keyTex.TryGetValue(n, out var t)) keyTex[n] = t = Resources.Load<Texture2D>("Keys/" + n);
             return t;
         }

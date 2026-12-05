@@ -29,6 +29,8 @@ namespace Highlands
         public static int Cap = 1;
         public static bool VSync = true, ShowFps;
         public static int UiSize = 1;
+        /// <summary>The interface's size: the player's choice, times however much bigger a small touch screen needs it (see <see cref="Screens"/>).</summary>
+        public static float UiScale => new[] { .88f, 1, 1.15f }[UiSize] * Screens.Boost;
         /// <summary>Only a player's own choice makes it a window: test runs and stale engine prefs never do.</summary>
         public static bool Windowed;
 
@@ -51,7 +53,9 @@ namespace Highlands
         public static void Preset(int q)
         {
             Quality = q;
-            RenderScale = new[] { .67f, .85f, 1, 1 }[q];
+            // a phone packs ~460 pixels into an inch: drawing every one of them (four times, for MSAA) spends battery on
+            // detail nobody can see. The interface is drawn separately at full sharpness either way.
+            RenderScale = Application.isMobilePlatform && Screen.dpi > 380 ? new[] { .6f, .75f, .85f, 1 }[q] : new[] { .67f, .85f, 1, 1 }[q];
             Detail = new[] { .55f, .8f, 1, 1.6f }[q];
         }
 
@@ -62,7 +66,7 @@ namespace Highlands
             Effects = PlayerPrefs.GetFloat("fx", Effects);
             Voice = PlayerPrefs.GetFloat("voice", Voice);
             Sens = PlayerPrefs.GetFloat("sens", Sens);
-            Fov = PlayerPrefs.GetFloat("fov", Fov);
+            Fov = PlayerPrefs.GetFloat("fov", Application.isMobilePlatform ? 62 : Fov);   // a phone is wide and small: a tighter view makes the shelves bigger
             InvertY = PlayerPrefs.GetInt("invert", 0) == 1;
             Bob = PlayerPrefs.GetInt("bob", 1) == 1;
             Tutorial = PlayerPrefs.GetInt("tutorial", 1) == 1;
@@ -149,7 +153,9 @@ namespace Highlands
                 a.upscalingFilter = UpscalingFilterSelection.FSR;
                 a.fsrOverrideSharpness = true;
                 a.fsrSharpness = .6f;
-                a.msaaSampleCount = new[] { 1, 2, 4, 4 }[q];
+                // A phone's GPU resolves 4x MSAA in its tile memory almost for free, and its screen was made with 4 samples:
+                // asking for another count later leaves the first pass drawing into the wrong kind of target.
+                a.msaaSampleCount = Application.isMobilePlatform ? 4 : new[] { 1, 2, 4, 4 }[q];
                 a.shadowDistance = new[] { 14, 24, 40, 60 }[q];
                 a.shadowCascadeCount = q == 0 ? 1 : 2;
                 a.mainLightShadowmapResolution = new[] { 1024, 2048, 4096, 4096 }[q];
@@ -171,9 +177,9 @@ namespace Highlands
             // soft shadows are a per-light setting
             if (RenderSettings.sun) RenderSettings.sun.shadows = q == 0 ? LightShadows.Hard : LightShadows.Soft;
             if (cam && cam.GetComponent<UniversalAdditionalCameraData>() is UniversalAdditionalCameraData cd)
-                cd.antialiasing = q == 0 ? AntialiasingMode.FastApproximateAntialiasing : AntialiasingMode.None;
+                cd.antialiasing = q == 0 && !Application.isMobilePlatform ? AntialiasingMode.FastApproximateAntialiasing : AntialiasingMode.None;
             foreach (var doc in Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
-                if (doc.panelSettings) doc.panelSettings.scale = new[] { .88f, 1, 1.15f }[UiSize] * (Application.isMobilePlatform ? 1.25f : 1);
+                if (doc.panelSettings) doc.panelSettings.scale = UiScale;
         }
     }
 }

@@ -198,11 +198,11 @@ namespace Highlands
         /// <summary>Phones and browsers can stop the game without quitting it, so save as soon as it goes to the background.</summary>
         void OnApplicationPause(bool away)
         {
-            if (away && Web) SaveNow();
+            if (away && (Web || Application.isMobilePlatform)) SaveNow();   // a phone may close a game in the background without warning
         }
         void OnApplicationFocus(bool here)
         {
-            if (!here && Web) SaveNow();
+            if (!here && (Web || Application.isMobilePlatform)) SaveNow();
         }
         /// <summary>A quiet save, if a game is going. The web page calls this when the tab is hidden or closed.</summary>
         public void SaveNow()

@@ -19,3 +19,6 @@ __pycache__/
 # The website gets these from the latest release
 site/play/
 site/trailer.mp4
+# Merged coo meshes and their texture arrays, made by the editor build (Editor/CooMerge.cs)
+game/Assets/Generated/
+game/Assets/Generated.meta

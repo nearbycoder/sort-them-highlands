@@ -37,6 +37,7 @@ namespace Highlands
         public Coo Make(TypeData t, Vector3 p, Quaternion r, bool physics, int legend = -1, bool wee = false)
         {
             GameObject src;
+            int merged = -1;
             Vector3 size, centre;
             if (legend >= 0)
             {
@@ -61,8 +62,10 @@ namespace Highlands
                 src = lib.models[i];
                 size = lib.sizes[i];
                 centre = lib.centres[i];
+                merged = i;
             }
             var g = Instantiate(src, p, r, physics ? pileRoot : null);
+            if (merged >= 0) Merge(g, merged);
             g.transform.localScale = Vector3.one * ScaleOf(t);
             var c = g.AddComponent<Coo>();
             c.type = t;
@@ -92,9 +95,26 @@ namespace Highlands
             else
             {
                 c.box.enabled = false;
+                c.Shadows(false);
                 g.layer = Layers.Shelved;
             }
             return c;
+        }
+
+        static Material[] one;
+        /// <summary>Swaps a coo's meshes for the merged ones, which draw with one material: a seventh of the draw calls.</summary>
+        void Merge(GameObject g, int i)
+        {
+            if (lib.cooMaterial == null || lib.lod0 == null || i >= lib.lod0.Length || !lib.lod0[i] || !(g.GetComponent<LODGroup>() is LODGroup lg)) return;
+            one ??= new[] { lib.cooMaterial };
+            var l = lg.GetLODs();
+            for (int k = 0; k < l.Length && k < 2; k++)
+            {
+                var m = k == 0 ? lib.lod0[i] : lib.lod1 != null && i < lib.lod1.Length ? lib.lod1[i] : null;
+                if (!m || l[k].renderers.Length != 1 || !(l[k].renderers[0] is MeshRenderer mr) || !mr.TryGetComponent<MeshFilter>(out var mf)) continue;
+                mf.sharedMesh = m;
+                mr.sharedMaterials = one;
+            }
         }
 
         public static float ScaleOf(TypeData t) => Scale * (t != null && t.id == "BigRedBull" ? 3.4f : 1);
@@ -104,6 +124,7 @@ namespace Highlands
         {
             Loose.Remove(c);
             c.Physics(false);
+            c.Shadows(false);
             c.state = Coo.St.Shelved;
             c.gameObject.layer = Layers.Shelved;
         }
@@ -114,6 +135,7 @@ namespace Highlands
             c.transform.localScale = Vector3.one * ScaleOf(c.type);
             c.gameObject.SetActive(true);
             c.Physics(true);
+            c.Shadows(true);
             c.state = Coo.St.Loose;
             c.rb.linearVelocity = v;
             c.rb.angularVelocity = Random.insideUnitSphere * 6;

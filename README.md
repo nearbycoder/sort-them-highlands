@@ -12,30 +12,33 @@ It recreates the mechanics of *Sort Them Ducks* with its own shop, coos, art, wr
 - Hamish, the shop's owner, talks you through it in his own voice
 - A guided first few minutes, then nine upgrades and three abilities to work towards
 - Ten golden bells to find, five legendary coos for the Hall of Hooves, a slot machine, bagpipes with a temper, and a record player with five folk tunes
-- Plays with a keyboard and mouse or a controller, with graphics presets from low-power laptops to big screens
+- Plays with a keyboard and mouse, a controller, or touch on iPhone and iPad, with graphics presets from low-power laptops to big screens
 
 ## Controls
 
-The game shows the right buttons for a keyboard or a controller and switches as soon as you touch the other one.
+The game shows the right buttons for a keyboard, a controller or a touch screen and switches as soon as you use another one.
 
-| Action | Keyboard and mouse | Controller |
-| --- | --- | --- |
-| Walk, jump | W A S D, Space | Left stick, A |
-| Run, crouch (once you own them) | Shift, Ctrl or C | Click the left stick, click the right stick |
-| Pick up a coo, or shelve one | Left mouse button | Right trigger |
-| Throw | Right mouse button | Left trigger |
-| Put one down | Q | B |
-| Switch which coo you're holding | Mouse wheel | Bumpers |
-| Talk, use, ring, spin | E | X |
-| Abilities | 1, 2, 3 | D-pad left, up, right |
-| Upgrades | Tab | View |
-| Pause and settings | Esc | Menu |
+| Action | Keyboard and mouse | Controller | Touch |
+| --- | --- | --- | --- |
+| Walk, jump | W A S D, Space | Left stick, A | Drag on the left of the screen, Jump button |
+| Look around | Mouse | Right stick | Drag on the right of the screen |
+| Run, crouch (once you own them) | Shift, Ctrl or C | Click the left stick, click the right stick | Push the stick past its edge, Crouch button |
+| Pick up a coo, or shelve one | Left mouse button | Right trigger | Tap it, or hold the hand button |
+| Throw | Right mouse button | Left trigger | Throw button |
+| Put one down | Q | B | Drop button |
+| Switch which coo you're holding | Mouse wheel | Bumpers | Tap it in the row at the bottom |
+| Talk, use, ring, spin | E | X | Tap it |
+| Abilities | 1, 2, 3 | D-pad left, up, right | Tap the ability |
+| Upgrades | Tab | View | Upgrades button |
+| Pause and settings | Esc | Menu | Pause button |
 
 If a coo gets stuck somewhere silly, **Respawn Coos** in the pause menu puts it back on the heap.
 
 ## Change the game
 
 You need [Unity 6000.3.29f1](https://unity.com/releases/editor/archive). Open the `game` folder in Unity Hub, open `Assets/Scenes/Shop.unity` and press Play. The **Highlands** menu rebuilds the scene and builds the game.
+
+Each coo is modelled with several materials. **Highlands > 1b. Merge coo meshes** (`Editor/CooMerge.cs`) folds every coo into one mesh that draws with one material (`Shaders/Coo.shader`), which cuts the shop's draw calls about six times over. The merged meshes go in `game/Assets/Generated`, which isn't kept in git; every build makes them if they're missing.
 
 The models are made by Python scripts for [Blender 5](https://www.blender.org/download/):
 
@@ -72,6 +75,13 @@ export MAC_SIGN_IDENTITY='Developer ID Application: Your Name (TEAMID)'
 bash macos/release.sh 'build/Sort Them Highlands.app' build/mac-dist --keychain-profile YOUR_PROFILE
 # or: ... build/mac-dist --key AuthKey_XXXX.p8 --key-id XXXX --issuer YOUR-ISSUER-ID
 gh release create v1.1 build/mac-dist/SortThemHighlands-Mac.{dmg,zip} build/SortThemHighlands-{Windows.zip,Linux.tar.gz,Web.zip}
+```
+
+The iPhone and iPad version builds an Xcode project with **3. Build iPhone and iPad**, then `ios/release.sh` archives it and uploads it to App Store Connect for TestFlight, signing with your team's automatic signing and an App Store Connect API key:
+
+```sh
+HIGHLANDS_BUILD=2 build/unity.sh Highlands.EditorTools.Build.IOS     # the build number must go up every upload
+bash ios/release.sh --key AuthKey_XXXX.p8 --key-id XXXX --issuer YOUR-ISSUER-ID
 ```
 
 The website publishes itself from `site/` whenever it changes on `main` or a version is released. It plays the browser version from the latest release and the trailer from the `trailer` release. The browser version keeps its save in the browser's storage for the site, saves every 15 seconds and whenever it is paused or put away, and loads one tune at a time to save memory.

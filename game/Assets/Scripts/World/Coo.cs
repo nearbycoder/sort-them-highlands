@@ -33,6 +33,14 @@ namespace Highlands
             rends = GetComponentsInChildren<Renderer>(true);
         }
 
+        /// <summary>Loose coos cast shadows; one tucked into a cubby doesn't need to, which saves drawing thousands of them again for the shadows.</summary>
+        public void Shadows(bool on)
+        {
+            var m = on ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
+            foreach (var r in rends)
+                if (r) r.shadowCastingMode = m;
+        }
+
         public void Physics(bool on)
         {
             if (on)

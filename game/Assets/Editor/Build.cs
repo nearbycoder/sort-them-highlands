@@ -35,6 +35,13 @@ namespace Highlands.EditorTools
             Pipeline();
             Debug.Log("HIGHLANDS assets done");
         }
+        /// <summary>Just the coo library and its merged meshes (Editor/CooMerge.cs).</summary>
+        [MenuItem("Highlands/1b. Merge coo meshes")]
+        public static void Coos()
+        {
+            Library();
+            Debug.Log("HIGHLANDS coos done");
+        }
         [MenuItem("Highlands/2. Build shop scene")]
         public static void Scene()
         {
@@ -69,6 +76,41 @@ namespace Highlands.EditorTools
             PlayerSettings.WebGL.powerPreference = WebGLPowerPreference.HighPerformance;
             PlayerSettings.WebGL.nameFilesAsHashes = false;
             Player(BuildTarget.WebGL, "Web");
+        }
+        /// <summary>The Xcode project for iPhone and iPad, in build/iOS. ios/release.sh archives it and sends it to TestFlight.</summary>
+        [MenuItem("Highlands/3. Build iPhone and iPad (Xcode project)")]
+        public static void IOS()
+        {
+            Textures();
+            Phone.Settings();
+            PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
+            // phones draw the way the Simulator tests them: one material a coo with the SRP batcher, no GPU Resident Drawer
+            WithoutResidentDrawer(() => Player(BuildTarget.iOS, "iOS"));
+        }
+        /// <summary>The same Xcode project for the iOS Simulator on an Apple silicon Mac, in build/iOS-Sim.</summary>
+        public static void Simulator()
+        {
+            Textures();
+            Phone.Settings();
+            PlayerSettings.iOS.sdkVersion = iOSSdkVersion.SimulatorSDK;
+            PlayerSettings.iOS.simulatorSdkArchitecture = AppleMobileArchitectureSimulator.ARM64;
+            // the Simulator's Metal has no indirect draws, which the GPU Resident Drawer needs
+            try { WithoutResidentDrawer(() => Player(BuildTarget.iOS, "iOS-Sim")); }
+            finally { PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK; }
+        }
+        /// <summary>Builds with the GPU Resident Drawer off, then puts it back on for the desktop builds.</summary>
+        static void WithoutResidentDrawer(System.Action build)
+        {
+            var a = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset");
+            a.gpuResidentDrawerMode = GPUResidentDrawerMode.Disabled;
+            try { build(); }
+            finally
+            {
+                // always back to on, rather than to whatever it was: a build that stopped halfway can't leave it off
+                a.gpuResidentDrawerMode = GPUResidentDrawerMode.InstancedDrawing;
+                EditorUtility.SetDirty(a);
+                AssetDatabase.SaveAssets();
+            }
         }
         [MenuItem("Highlands/3. Build Linux")]
         public static void Linux() => Player(BuildTarget.StandaloneLinux64, "Linux/SortThemHighlands/SortThemHighlands.x86_64");
@@ -110,6 +152,10 @@ namespace Highlands.EditorTools
         static void Player(BuildTarget t, string name)
         {
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
+            EditorUserBuildSettings.development = false;
+            // the merged coo meshes aren't kept in git: make them if this copy of the project doesn't have them yet
+            var lib = AssetDatabase.LoadAssetAtPath<CooLibrary>("Assets/Resources/CooLibrary.asset");
+            if (!lib || !lib.cooMaterial || lib.lod0 == null || lib.lod0.Length == 0 || System.Array.Exists(lib.lod0, m => !m)) Library();
             string path = Out(name);
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { ScenePath }, locationPathName = path, target = t, targetGroup = BuildPipeline.GetBuildTargetGroup(t) });
@@ -451,6 +497,7 @@ namespace Highlands.EditorTools
             lib.coin = Shop("Coin");
             EditorUtility.SetDirty(lib);
             AssetDatabase.SaveAssets();
+            CooMerge.Run(lib);
             Debug.Log($"HIGHLANDS library {keys.Count} coo types");
             return lib;
         }

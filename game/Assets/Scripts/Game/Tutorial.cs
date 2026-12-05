@@ -20,7 +20,9 @@ namespace Highlands
         VisualElement card, dots, keyRow, fill;
         Label title, body, count;
         Step shown = (Step)(-1);
-        bool lastPad, running;
+        bool running;
+        int lastPad = -1;
+        float briefT;
         float sparkT, stepT;
         int startThrown, startSorted, shownMoney = -1;
 
@@ -171,12 +173,15 @@ namespace Highlands
                 card.Show(true);
                 card.schedule.Execute(() => card.AddToClassList("in")).StartingIn(20);
             }
-            if (step != shown || In.Pad != lastPad)
+            // on a phone the card shrinks to its title once you've had a while to read it, to keep the shop in view
+            card.EnableInClassList("brief", Screens.Phone && Time.time - briefT > 9 && !card.ClassListContains("bump"));
+            if (step != shown || In.Device != lastPad)
             {
+                if (step != shown) briefT = Time.time;
                 if (step != shown && shown >= 0) card.AddToClassList("bump");
                 card.schedule.Execute(() => card.RemoveFromClassList("bump")).StartingIn(180);
                 shown = step;
-                lastPad = In.Pad;
+                lastPad = In.Device;
                 title.text = Titles[(int)step];
                 var (keys, words) = Text(step, g);
                 keyRow.Keys(keys, 40, "ckt");
@@ -211,17 +216,23 @@ namespace Highlands
         {
             switch (step)
             {
-                case Step.Pick: return ("[LMB] Pick up", "Look at a coo on the floor. The twinkling one is closest.");
+                case Step.Pick:
+                    return In.Touch ? ("[LMB] Pick up", "Tap a coo on the floor, or look at it and hold the grab button. The twinkling one is closest.")
+                                    : ("[LMB] Pick up", "Look at a coo on the floor. The twinkling one is closest.");
                 case Step.Find: return ("Follow the golden light", "Every coo has its own shelf, with its name on the label.");
-                case Step.Shelve: return ("[LMB] Shelve", "That's the spot! Pop it on the shelf.");
-                case Step.Carry: return ("[SCROLL] Switch coo", $"Your arms hold {g.Carry} coos. Grab a few, then shelve them one by one.");
+                case Step.Shelve: return ("[LMB] Shelve", In.Touch ? "That's the spot! Tap the shelf to pop it on." : "That's the spot! Pop it on the shelf.");
+                case Step.Carry:
+                    return ("[SCROLL] Switch coo", In.Touch ? $"Your arms hold {g.Carry} coos. Grab a few, then shelve them one by one. Tap one in the row at the bottom to hold it up."
+                                                            : $"Your arms hold {g.Carry} coos. Grab a few, then shelve them one by one.");
                 case Step.Throw: return ("[RMB] Throw", "Holding one you don't want? Toss it away and grab another.");
                 case Step.Save:
                 {
                     int left = Mathf.Max(0, Upgrade.Cheapest(g) - g.S.money);
                     return ("Keep sorting", $"Every coo you shelve earns money, and a finished shelf earns a bonus. ${left} more for your first upgrade!");
                 }
-                default: return ("[TAB] Upgrades", "You can afford your first upgrade! Open the MOO-VE UP machine and pick one: bigger arms, a longer reach or a sprint.");
+                default:
+                    return ("[TAB] Upgrades", In.Touch ? "You can afford your first upgrade! Tap the upgrades button by your money and pick one: bigger arms, a longer reach or a sprint."
+                                                       : "You can afford your first upgrade! Open the MOO-VE UP machine and pick one: bigger arms, a longer reach or a sprint.");
             }
         }
 

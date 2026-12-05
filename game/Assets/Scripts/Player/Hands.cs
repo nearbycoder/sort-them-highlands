@@ -89,7 +89,8 @@ namespace Highlands
                 }
                 if (In.DropDown && Current != null) Throw(true);
             }
-            if (In.UseDown && AimThing) AimThing.Use();
+            // things you'd press [E] for are used with a tap too
+            if (AimThing && (In.UseDown || In.TapAt != null && !AimThing.Clicks && !HeldPipes)) AimThing.Use();
             int ab = In.Ability;
             if (ab >= 0) Ability(ab);
             UpdateSpot();
@@ -102,8 +103,11 @@ namespace Highlands
             AimSlot = null;
             AimThing = null;
             AimPipes = null;
-            var ray = new Ray(cam.transform.position, cam.transform.forward);
+            // a tap on a touch screen aims where the finger landed rather than at the middle
+            var tap = In.TapAt;
+            var ray = tap is Vector2 at ? cam.ScreenPointToRay(at) : new Ray(cam.transform.position, cam.transform.forward);
             float reach = Reach;
+            if (tap != null) TooFar(ray, reach);
             if (!Physics.Raycast(ray, out var hit, Mathf.Max(reach, 3.4f), Layers.AimMask, QueryTriggerInteraction.Collide))
             {
                 // a forgiving second look for coos just off the crosshair
@@ -111,6 +115,15 @@ namespace Highlands
                 return;
             }
             Hit(hit, reach);
+            // a machine's reach zone is wider than the machine: a coo you can see inside it is the one you meant
+            if (AimThing && hit.collider.isTrigger &&
+                Physics.Raycast(ray, out var inside, reach, 1 << Layers.Coo | 1 << Layers.Slot | Layers.Solid, QueryTriggerInteraction.Collide) &&
+                (inside.collider.gameObject.layer == Layers.Coo || inside.collider.gameObject.layer == Layers.Slot) &&
+                !inside.collider.GetComponentInParent<Thing>())
+            {
+                AimThing = null;
+                Hit(inside, reach);
+            }
             // a coo that tumbled into a cubby sits inside the shelf's target zone; with empty arms, it wins
             if (AimSlot && Count == 0 &&
                 Physics.Raycast(ray, out var behind, reach, 1 << Layers.Coo | Layers.Solid, QueryTriggerInteraction.Ignore) &&
@@ -122,6 +135,35 @@ namespace Highlands
             if (!AimCoo && !AimSlot && !AimThing && !AimPipes &&
                 Physics.SphereCast(ray, .09f, out var h2, reach, 1 << Layers.Coo, QueryTriggerInteraction.Ignore) && h2.distance < hit.distance + .05f)
                 Hit(h2, reach);
+            if (tap == null) return;
+            // a fingertip is less exact than a crosshair: a tap that just misses a shelf or a coo still counts
+            if (!AimCoo && !AimSlot && !AimThing && !AimPipes &&
+                Physics.SphereCast(ray, .14f, out var h3, reach, 1 << Layers.Coo | 1 << Layers.Slot, QueryTriggerInteraction.Collide) && h3.distance < hit.distance + .3f)
+                Hit(h3, reach);
+            // and a tap on the cubby next door to the right one, with that coo in your arms, means the right one
+            if (AimSlot && Count > 0 && !Groups.Exists(g => AimSlot.Accepts(g.First)))
+            {
+                Slot best = null;
+                float bd = .45f * .45f;
+                foreach (var g in Groups)
+                    if (g.Type != null && Slot.ByType.TryGetValue(g.Type, out var s) && s.Accepts(g.First))
+                    {
+                        float d = (s.Centre - hit.point).sqrMagnitude;
+                        if (d < bd)
+                        {
+                            bd = d;
+                            best = s;
+                        }
+                    }
+                if (best) AimSlot = best;
+            }
+        }
+        /// <summary>A tap on a coo or a shelf across the shop says to walk closer, since nothing happens otherwise.</summary>
+        void TooFar(Ray ray, float reach)
+        {
+            if (!Physics.Raycast(ray, out var far, 40, Layers.AimMask, QueryTriggerInteraction.Collide) || far.distance <= reach) return;
+            int l = far.collider.gameObject.layer;
+            if (l == Layers.Coo || l == Layers.Slot) Say(l == Layers.Coo ? "Walk a bit closer to grab that one." : "Walk a bit closer to that shelf.");
         }
         void Hit(RaycastHit hit, float reach)
         {

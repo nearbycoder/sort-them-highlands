@@ -15,6 +15,7 @@ namespace Highlands
     ///   -bot SECONDS      a bot plays with the real controls and logs how it got on
     ///   -finish N         sorts everything but N coos instantly (to test the ending)
     ///   -bench PRESET|all  stands at fixed views and logs frame times, draw calls and triangles per graphics preset
+    ///   -touchbot SECONDS  the same with fingers on the touch controls (see TouchTest)
     ///   -out DIR          where screenshots go
     /// </summary>
     [DefaultExecutionOrder(200)]
@@ -22,17 +23,21 @@ namespace Highlands
     {
         string outDir;
         RenderTexture rt, ui;
+        /// <summary>The command line, plus HIGHLANDS_ARGS from the environment: an iPhone app is started with no command line,
+        /// but the Simulator passes environment variables on (SIMCTL_CHILD_HIGHLANDS_ARGS="-touchbot 90" xcrun simctl launch ...).</summary>
+        static string[] Args => Environment.GetCommandLineArgs()
+            .Concat((Environment.GetEnvironmentVariable("HIGHLANDS_ARGS") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToArray();
         static string Arg(string n)
         {
-            var a = Environment.GetCommandLineArgs();
+            var a = Args;
             int i = Array.IndexOf(a, n);
             return i >= 0 && i + 1 < a.Length ? a[i + 1] : null;
         }
-        static bool Flag(string n) => Array.IndexOf(Environment.GetCommandLineArgs(), n) >= 0;
+        static bool Flag(string n) => Array.IndexOf(Args, n) >= 0;
 
         void Awake()
         {
-            if (Arg("-shots") != null || Arg("-bot") != null || Arg("-finish") != null || Arg("-bench") != null || Flag("-pad") || Arg("-film") != null)
+            if (Arg("-shots") != null || Arg("-bot") != null || Arg("-finish") != null || Arg("-bench") != null || Flag("-pad") || Arg("-film") != null || Arg("-touchbot") != null)
             {
                 Game.Testing = true;
                 Flow.SkipTitle = !Flag("-title");
@@ -41,9 +46,9 @@ namespace Highlands
         }
         IEnumerator Start()
         {
-            string shots = Arg("-shots"), bot = Arg("-bot"), finish = Arg("-finish"), bench = Arg("-bench"), film = Arg("-film");
+            string shots = Arg("-shots"), bot = Arg("-bot"), finish = Arg("-finish"), bench = Arg("-bench"), film = Arg("-film"), touch = Arg("-touchbot");
             bool pad = Flag("-pad");
-            if (shots == null && bot == null && finish == null && bench == null && !pad && film == null) yield break;
+            if (shots == null && bot == null && finish == null && bench == null && !pad && film == null && touch == null) yield break;
             outDir = Arg("-out") ?? shots ?? ".";
             Directory.CreateDirectory(outDir);
             In.Bot = new In.BotInput();
@@ -73,6 +78,7 @@ namespace Highlands
             if (bench != null) yield return Bench(bench);
             if (pad) yield return PadTest();
             if (film != null) yield return gameObject.AddComponent<Film>().Script(film, outDir);
+            if (touch != null) yield return gameObject.AddComponent<TouchTest>().Run(float.Parse(touch, System.Globalization.CultureInfo.InvariantCulture), this);
             Debug.Log("HIGHLANDS test done");
             Application.Quit();
         }
@@ -91,7 +97,9 @@ namespace Highlands
             string path = Path.Combine(outDir, name + ".png");
             if (!Application.isBatchMode)
             {
-                ScreenCapture.CaptureScreenshot(path);
+                // a phone puts screenshots in the app's own folder, and wants only the file name
+                ScreenCapture.CaptureScreenshot(Application.isMobilePlatform ? name + ".png" : path);
+                Debug.Log("HIGHLANDS shot " + name);
                 return;
             }
             var cam = Camera.main;
@@ -249,6 +257,19 @@ namespace Highlands
             using var setpass = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
             using var tris = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
             using var shadow = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Shadow Casters Count");
+            // where the main thread's time goes (most of these markers only exist in a development build, such as the Simulator's)
+            var parts = new (string name, ProfilerRecorder r)[]
+            {
+                ("physics", ProfilerRecorder.StartNew(ProfilerCategory.Physics, "FixedUpdate.PhysicsFixedUpdate")),
+                ("scripts", ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "Update.ScriptRunBehaviourUpdate")),
+                ("late", ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "PreLateUpdate.ScriptRunBehaviourLateUpdate")),
+                ("render", ProfilerRecorder.StartNew(ProfilerCategory.Render, "PostLateUpdate.FinishFrameRendering")),
+                ("ui", ProfilerRecorder.StartNew(ProfilerCategory.Gui, "UIElementsUpdatePanels")),
+                ("anim", ProfilerRecorder.StartNew(ProfilerCategory.Animation, "PreLateUpdate.DirectorUpdateAnimationBegin")),
+                ("audio", ProfilerRecorder.StartNew(ProfilerCategory.Audio, "PostLateUpdate.UpdateAudio")),
+            };
+            using var bodies = ProfilerRecorder.StartNew(ProfilerCategory.Physics, "Active Dynamic Bodies");
+            using var gcAlloc = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame");
             var timing = new FrameTiming[1];
             Debug.Log($"HIGHLANDS bench {Screen.width}x{Screen.height} on {SystemInfo.graphicsDeviceName} ({SystemInfo.graphicsMemorySize} MB), detect={Settings.Presets[Settings.Detect()]}");
             foreach (int q in presets)
@@ -264,7 +285,8 @@ namespace Highlands
                     yield return new WaitForSecondsRealtime(.6f);
                     var dts = new List<float>();
                     float cpu = 0, gpu = 0;
-                    long b = 0, sp = 0, tr = 0, sh = 0;
+                    long b = 0, sp = 0, tr = 0, sh = 0, bod = 0, gc = 0;
+                    var part = new double[parts.Length];
                     int n = 0;
                     for (float t = 0; t < 2.5f; t += Time.unscaledDeltaTime)
                     {
@@ -280,11 +302,16 @@ namespace Highlands
                         sp += setpass.LastValue;
                         tr += tris.LastValue;
                         sh += shadow.LastValue;
+                        bod += bodies.LastValue;
+                        gc += gcAlloc.LastValue;
+                        for (int i = 0; i < parts.Length; i++) part[i] += parts[i].r.Valid ? parts[i].r.LastValue / 1e6 : 0;
                         n++;
                     }
                     dts.Sort();
                     float avg = dts.Average(), p99 = dts[Mathf.Min(dts.Count - 1, (int)(dts.Count * .99f))];
                     Debug.Log($"HIGHLANDS bench {Settings.Presets[q],-6} {v.name,-6} {1000 / avg,6:0} fps  avg {avg,5:0.0} ms  p99 {p99,5:0.0} ms  cpu {cpu / n,5:0.0}  gpu {gpu / n,5:0.0}  batches {b / n,5}  setpass {sp / n,4}  tris {tr / n / 1e6f,5:0.00}M  shadowcasters {sh / n}");
+                    Debug.Log($"HIGHLANDS bench   main thread ms: " + string.Join("  ", parts.Select((x, i) => $"{x.name} {(x.r.Valid ? (part[i] / n).ToString("0.00") : "-")}")) +
+                              $"  awake bodies {bod / n}  gc {gc / n / 1024f:0.0} KB/frame");
                     if (v.name == "over" || v.name == "heap")
                     {
                         Snap($"bench_{q}_{v.name}");
@@ -293,6 +320,7 @@ namespace Highlands
                     }
                 }
             }
+            foreach (var x in parts) x.r.Dispose();
             pl.Frozen = false;
         }
 

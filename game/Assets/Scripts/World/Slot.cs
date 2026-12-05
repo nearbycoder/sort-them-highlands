@@ -52,6 +52,8 @@ namespace Highlands
             ByType[type] = this;
             Layout();
             if (glow) glow.enabled = false;
+            // on a phone the name plates are a third bigger, so they can be read from further off
+            if (label && label.transform.parent && Screens.Pocket) label.transform.parent.localScale *= 1.35f;
         }
         void OnDestroy()
         {

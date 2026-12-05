@@ -305,3 +305,126 @@ Label { -unity-text-outline-width: 0; }
 .recline { align-items: center; justify-content: space-between; padding: 4px 10px 8px 10px; }
 .recline .rec { font-size: 16px; color: var(--leaf2); }
 .btn.small { font-size: 18px; padding: 4px 18px 9px 18px; margin: 0; -unity-background-image-tint-color: var(--leaf); color: white; }
+
+/* ---- touch screens ------------------------------------------------------------------------
+   The on-screen controls (Player/TouchPad.cs) and the HUD's room for them. ".touch" is set while a finger is the last
+   thing used; ".phone" when the screen is short enough to need the compact layout (UI/Screens.cs). */
+#touch { transition: opacity 0.2s; }
+.tbtn { position: absolute; width: 104px; height: 104px; -unity-background-scale-mode: scale-to-fit; opacity: 0.86;
+        transition: scale 0.1s ease-out, opacity 0.15s, translate 0.1s; }
+.tbtn.on { scale: 0.9 0.9; opacity: 1; translate: 0 3px; }
+#t-grab { right: 24px; bottom: 34px; width: 140px; height: 140px; }
+#t-throw { right: 180px; bottom: 22px; }
+#t-drop { right: 194px; bottom: 140px; width: 84px; height: 84px; }
+#t-jump { right: 42px; bottom: 192px; }
+#t-crouch { right: 194px; bottom: 238px; width: 84px; height: 84px; }
+#t-crouch.on { -unity-background-image-tint-color: rgb(255, 214, 120); scale: 1 1; translate: 0 0; opacity: 1; }
+#t-use { right: 42px; bottom: 310px; }
+#t-pause { right: 0; top: 0; width: 76px; height: 76px; }
+#t-upgrades { right: 0; top: 86px; width: 86px; height: 86px; }
+#t-upgrades.ready { scale: 1.08 1.08; -unity-background-image-tint-color: rgb(255, 236, 170); opacity: 1; }
+.stick { position: absolute; left: 70px; bottom: 60px; width: 200px; height: 200px; border-radius: 100px; align-items: center; justify-content: center;
+         background-color: rgba(24, 42, 32, 0.22); border-width: 4px; border-color: rgba(255, 248, 232, 0.35); opacity: 0.55; transition: opacity 0.15s; }
+.stick.held { opacity: 1; bottom: auto; background-color: rgba(24, 42, 32, 0.32); }
+.knob { width: 92px; height: 92px; border-radius: 46px; background-color: rgba(255, 248, 232, 0.9); border-width: 4px; border-color: rgb(196, 170, 128); }
+
+/* the HUD makes room: money beside the pause button, abilities in a row under it, and no keys to show */
+.touch #money { right: 88px; top: 0; }
+.touch #gain { right: 96px; top: 70px; }
+.touch #abilities { left: auto; right: 98px; top: 84px; bottom: auto; flex-direction: row-reverse; align-items: flex-start; }
+.touch .ability { width: 84px; height: 84px; margin: 0 0 0 10px; }
+.touch .ability .face { width: 80px; height: 80px; }
+.touch .ability .keypos { display: none; }
+.touch #toasts { top: 190px; right: 0; }
+.touch #progress { left: 0; top: 0; }
+.touch #chips { left: 0; top: 102px; }
+.touch #coach { left: 0; top: 160px; }
+.touch #saved { right: auto; left: 50%; bottom: 4px; translate: -50% 0; }
+
+/* the compact HUD for a phone held sideways: about 1150 by 540 to work in */
+.phone #progress { width: 230px; padding: 6px 14px 9px 8px; }
+.phone #progress .badge { width: 46px; height: 46px; margin-right: 8px; }
+.phone #progress .badge .icon { width: 36px; height: 36px; }
+.phone #progress .num { font-size: 28px; }
+.phone #progress .of { font-size: 16px; }
+.phone #chips { top: 76px; }
+.phone .chip { padding: 3px 12px 3px 6px; margin-right: 6px; }
+.phone .chip .icon { width: 28px; height: 28px; }
+.phone .chip .cnum { font-size: 18px; }
+.phone #goal { top: 0; padding: 4px 16px 7px 6px; }
+.phone #goal .icon { width: 34px; height: 34px; margin-right: 6px; }
+.phone #goal .gt { font-size: 17px; }
+.phone #goal .bar { width: 170px; }
+.phone #money { padding: 5px 16px 7px 8px; }
+.phone #money .icon { width: 36px; height: 36px; }
+.phone #money .num { font-size: 28px; }
+.phone #t-pause { width: 64px; height: 64px; }
+.phone #t-upgrades { top: 70px; width: 72px; height: 72px; }
+.phone.touch #money { right: 72px; }
+.phone.touch #gain { right: 80px; top: 54px; font-size: 24px; }
+.phone.touch #abilities { right: 82px; top: 66px; }
+.phone.touch .ability { width: 66px; height: 66px; margin-left: 8px; }
+.phone.touch .ability .face { width: 62px; height: 62px; border-width: 3px; }
+.phone.touch .ability .abi { width: 42px; height: 42px; }
+.phone.touch .ability .time { top: 12px; font-size: 24px; }
+.phone.touch #toasts { top: 150px; width: 300px; }
+.phone.touch #chips { top: 76px; }
+.phone.touch #coach { top: 120px; }
+.phone #coach { width: 330px; padding: 9px 14px 11px 14px; }
+.phone .ctitle { font-size: 23px; margin-bottom: 2px; }
+.phone .ctag { font-size: 12px; }
+.phone .cdot { width: 9px; height: 9px; margin-left: 4px; }
+.phone .ckeys { min-height: 36px; }
+.phone .ckt { font-size: 18px; }
+.phone .cbody { font-size: 15px; }
+.phone .ccount { font-size: 13px; }
+.phone #coach.brief .cbody, .phone #coach.brief .chead { display: none; }
+.phone #coach.brief { padding: 6px 14px 8px 14px; width: 300px; }
+.phone #coach.brief .ctitle { font-size: 20px; }
+.phone #bottom { bottom: 6px; }
+.phone .slot { width: 62px; height: 62px; margin: 0 3px; }
+.phone .slot .icon { width: 48px; height: 48px; }
+.phone .slot .badge { min-width: 24px; height: 24px; font-size: 15px; padding: 0 5px; }
+.phone #hotbar.many .slot { width: 50px; height: 50px; margin: 0 2px; }
+.phone #hotbar.many .slot .icon { width: 38px; height: 38px; }
+.phone #arms { margin-bottom: 4px; }
+.phone #hints .kt { font-size: 18px; }
+.phone #aim { translate: -50% 22px; padding: 4px 14px 6px 6px; }
+.phone #aim .aimicon { width: 36px; height: 36px; }
+.phone #aim .name { font-size: 18px; }
+.phone #aim .count { font-size: 15px; }
+.phone #aim .bar { min-width: 120px; }
+.phone #prompt { margin-top: 70px; }
+.phone #prompt .kt { font-size: 21px; }
+.phone #warn { translate: -50% -76px; }
+.phone #warn .wt { font-size: 18px; }
+.phone #note { top: 56px; }
+.phone #note .wt { font-size: 18px; }
+.phone .toast .icon { width: 38px; height: 38px; }
+.phone .toast .name { font-size: 16px; }
+.phone .toast .sub { font-size: 13px; max-width: 220px; }
+.phone #big .t { font-size: 54px; }
+.phone #big .s { font-size: 22px; }
+.phone #speech { width: 720px; margin-left: -360px; bottom: 96px; }
+.phone #speech .face { width: 92px; height: 92px; }
+.phone #speech .face .icon { width: 92px; height: 92px; }
+.phone #speech .bubble { padding: 20px 22px 16px 26px; }
+.phone #speech .who { font-size: 19px; top: -22px; }
+.phone #speech .line { font-size: 19px; }
+.phone #ach { top: 6px; padding: 6px 22px 9px 10px; }
+.phone .achring { width: 70px; height: 70px; }
+.phone #ach .achicon { width: 50px; height: 50px; }
+.phone #ach .name { font-size: 21px; }
+.phone .tbtn { width: 88px; height: 88px; }
+.phone #t-grab { right: 12px; bottom: 18px; width: 118px; height: 118px; }
+.phone #t-throw { right: 146px; bottom: 10px; }
+.phone #t-drop { right: 158px; bottom: 112px; width: 70px; height: 70px; }
+.phone #t-jump { right: 26px; bottom: 154px; }
+.phone #t-crouch { right: 158px; bottom: 192px; width: 70px; height: 70px; }
+.phone #t-use { right: 26px; bottom: 254px; }
+.phone .stick { left: 40px; bottom: 30px; width: 170px; height: 170px; border-radius: 85px; }
+.phone .knob { width: 76px; height: 76px; border-radius: 38px; }
+
+/* menus on a phone are drawn as they are anywhere, then shrunk to fit (Screens.Fit); a few things are bigger for thumbs */
+.phone .panel.wide, .phone .panel.settings { max-height: none; }
+.phone .panel.title { left: 40px; top: 20px; }
