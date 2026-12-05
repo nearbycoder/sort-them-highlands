@@ -100,7 +100,7 @@ def place(frame, im, cx, cy, scale=1., alpha=1., angle=0.):
 def video(path):
     logo = Image.open(LOGO).convert('RGBA')
     logo = logo.resize((1040, round(logo.height * 1040 / logo.width)), Image.LANCZOS)
-    free, url = card('Free on Mac & Windows', 74), card('nearbycoder.github.io/sort-them-highlands', 40)
+    free, url = card('Free on Mac, Windows & Linux', 74), card('nearbycoder.github.io/sort-them-highlands', 40)
     words = {c[3]: card(c[3], 104) for c in CUTS if c[3]}
     shade = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',

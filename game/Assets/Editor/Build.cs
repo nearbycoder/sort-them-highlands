@@ -55,11 +55,14 @@ namespace Highlands.EditorTools
         public static void Mac() => Player(BuildTarget.StandaloneOSX, "Sort Them Highlands.app");
         [MenuItem("Highlands/3. Build Windows")]
         public static void Windows() => Player(BuildTarget.StandaloneWindows64, "Windows/Sort Them Highlands.exe");
-        /// <summary>Both downloads, then a zip of the Windows one ready to upload.</summary>
+        [MenuItem("Highlands/3. Build Linux")]
+        public static void Linux() => Player(BuildTarget.StandaloneLinux64, "Linux/SortThemHighlands/SortThemHighlands.x86_64");
+        /// <summary>Every download, then the Windows zip and the Linux tarball ready to upload.</summary>
         public static void Release()
         {
             Mac();
             Windows();
+            Linux();
             string zip = Out("SortThemHighlands-Windows.zip");
             File.Delete(zip);
             var dir = new DirectoryInfo(Out("Windows"));
@@ -73,6 +76,14 @@ namespace Highlands.EditorTools
                 from.CopyTo(to);
             }
             Debug.Log($"HIGHLANDS zipped {zip}");
+            // tar keeps the Linux game's executable bit, which a zip made here would lose
+            string tgz = Out("SortThemHighlands-Linux.tar.gz");
+            var psi = new System.Diagnostics.ProcessStartInfo("tar",
+                $"-czf \"{tgz}\" --exclude=*DoNotShip* -C \"{Out("Linux")}\" SortThemHighlands") { UseShellExecute = false };
+            psi.EnvironmentVariables["COPYFILE_DISABLE"] = "1";   // no macOS ._ files in the tarball
+            var tar = System.Diagnostics.Process.Start(psi);
+            tar.WaitForExit();
+            Debug.Log($"HIGHLANDS packed {tgz}, tar exit {tar.ExitCode}");
         }
         static string Out(string name) => Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "../../build")), name);
         static void Player(BuildTarget t, string name)

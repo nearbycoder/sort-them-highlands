@@ -59,7 +59,7 @@ $('voice').onclick = () => {
 $('hello').onended = () => { $('voice').textContent = 'Hear Hamish'; };
 
 // Point at the right download.
-const u = navigator.userAgent, os = /Windows/.test(u) ? 'windows' : /Macintosh/.test(u) && navigator.maxTouchPoints < 2 ? 'mac' : '';
+const u = navigator.userAgent, os = /Windows/.test(u) ? 'windows' : /Macintosh/.test(u) && navigator.maxTouchPoints < 2 ? 'mac' : /Linux/.test(u) && !/Android/.test(u) ? 'linux' : '';
 const mine = document.querySelector(`[data-os="${os}"]`);
 if (mine) {
   mine.classList.add('mine');
