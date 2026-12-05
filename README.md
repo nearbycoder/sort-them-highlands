@@ -51,6 +51,7 @@ blender -b -P blender/shop.py     # the shop, its shelves and props
 | `game/Assets/Scripts/Core/Upgrades.cs` | Every upgrade, value and price |
 | `game/Assets/Scripts/Game/Tutorial.cs` | The guided first few minutes |
 | `game/Assets/Editor/Build.cs` | Puts the shop scene together and builds the game |
+| `trailer/` | The trailer's shot list, filmed by the game itself, and the script that cuts it together |
 | `site/` | The website |
 
 To record new sounds, put an [ElevenLabs](https://elevenlabs.io) API key in `ELEVENLABS_API_KEY` and run, for example:
@@ -64,11 +65,12 @@ Hamish's lines are read from the scripts, so change a line in `Props/Hamish.cs` 
 
 ## Release a version
 
-Build on the Mac with **Highlands > 3. Build Mac app** and **3. Build Windows**, or with `build/unity.sh Highlands.EditorTools.Build.All`. The Mac app is signed and notarized with `macos/release.sh`:
+Build on the Mac with **Highlands > 3. Build Mac app** and **3. Build Windows**, or build both and zip the Windows one with `build/unity.sh Highlands.EditorTools.Build.Release`. The Mac app is signed and notarized with `macos/release.sh`, using a notarytool keychain profile or an App Store Connect API key:
 
 ```sh
 export MAC_SIGN_IDENTITY='Developer ID Application: Your Name (TEAMID)'
 bash macos/release.sh 'build/Sort Them Highlands.app' build/mac-dist --keychain-profile YOUR_PROFILE
+# or: ... build/mac-dist --key AuthKey_XXXX.p8 --key-id XXXX --issuer YOUR-ISSUER-ID
 gh release create v1.1 build/mac-dist/SortThemHighlands-Mac.{dmg,zip} build/SortThemHighlands-Windows.zip
 ```
 

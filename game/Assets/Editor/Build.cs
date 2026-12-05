@@ -55,6 +55,25 @@ namespace Highlands.EditorTools
         public static void Mac() => Player(BuildTarget.StandaloneOSX, "Sort Them Highlands.app");
         [MenuItem("Highlands/3. Build Windows")]
         public static void Windows() => Player(BuildTarget.StandaloneWindows64, "Windows/Sort Them Highlands.exe");
+        /// <summary>Both downloads, then a zip of the Windows one ready to upload.</summary>
+        public static void Release()
+        {
+            Mac();
+            Windows();
+            string zip = Out("SortThemHighlands-Windows.zip");
+            File.Delete(zip);
+            var dir = new DirectoryInfo(Out("Windows"));
+            using var a = System.IO.Compression.ZipFile.Open(zip, System.IO.Compression.ZipArchiveMode.Create);
+            foreach (var f in dir.GetFiles("*", SearchOption.AllDirectories))
+            {
+                string rel = Path.GetRelativePath(dir.FullName, f.FullName);
+                if (rel.Contains("DoNotShip")) continue;
+                using var to = a.CreateEntry("Sort Them Highlands/" + rel.Replace('\\', '/')).Open();
+                using var from = f.OpenRead();
+                from.CopyTo(to);
+            }
+            Debug.Log($"HIGHLANDS zipped {zip}");
+        }
         static string Out(string name) => Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "../../build")), name);
         static void Player(BuildTarget t, string name)
         {

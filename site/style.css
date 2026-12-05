@@ -16,6 +16,7 @@ h3 { font-size: 26px; }
 p { margin: 0 0 1em; }
 a { color: var(--tartan); }
 img, video { display: block; max-width: 100%; }
+img { height: auto; }
 
 .btn { display: inline-block; font: 600 19px Fredoka, sans-serif; color: #fff; background: var(--moss); padding: .62em 1.3em; border-radius: 999px;
        text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 5px 0 var(--green), 0 10px 24px rgba(31, 77, 58, .25); transition: transform .12s, box-shadow .12s; }
