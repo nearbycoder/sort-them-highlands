@@ -13,12 +13,22 @@ permissions:
   id-token: write
 concurrency: pages
 jobs:
+  # A release runs on its tag, and Pages ignores a deploy from it, so it publishes main again instead.
+  restart:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run site.yml -R "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   build:
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: main   # a release runs on its tag, which may be older than main
       - name: Add the game
         env:
           GH_TOKEN: ${{ github.token }}
