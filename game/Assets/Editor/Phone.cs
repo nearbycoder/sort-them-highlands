@@ -16,6 +16,19 @@ namespace Highlands.EditorTools
         public const string Id = "com.nearbycoder.sortthemhighlands";
         public const string Team = "4F2YLTHL8T";
 
+        /// <summary>The Xcode post-processing below only exists when the editor compiled for iOS: switch to it first
+        /// (File > Build Profiles, or -buildTarget iOS on the command line), or the app ships without its Info.plist settings.</summary>
+        public static bool Ready()
+        {
+#if UNITY_IOS
+            return true;
+#else
+            Debug.LogError("HIGHLANDS switch the editor to iOS before building for iPhone (File > Build Profiles, or -buildTarget iOS)");
+            if (Application.isBatchMode) EditorApplication.Exit(4);
+            return false;
+#endif
+        }
+
         public static void Settings()
         {
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, Id);

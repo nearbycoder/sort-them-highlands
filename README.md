@@ -77,10 +77,10 @@ bash macos/release.sh 'build/Sort Them Highlands.app' build/mac-dist --keychain-
 gh release create v1.1 build/mac-dist/SortThemHighlands-Mac.{dmg,zip} build/SortThemHighlands-{Windows.zip,Linux.tar.gz,Web.zip}
 ```
 
-The iPhone and iPad version builds an Xcode project with **3. Build iPhone and iPad**, then `ios/release.sh` archives it and uploads it to App Store Connect for TestFlight, signing with your team's automatic signing and an App Store Connect API key:
+The iPhone and iPad version builds an Xcode project with **3. Build iPhone and iPad** (switch the editor to iOS in **File > Build Profiles** first), then `ios/release.sh` archives it and uploads it to App Store Connect for TestFlight, signing with your team's automatic signing and an App Store Connect API key:
 
 ```sh
-HIGHLANDS_BUILD=2 build/unity.sh Highlands.EditorTools.Build.IOS     # the build number must go up every upload
+HIGHLANDS_BUILD=3 build/unity.sh Highlands.EditorTools.Build.IOS     # starts the editor on iOS; the build number must go up every upload
 bash ios/release.sh --key AuthKey_XXXX.p8 --key-id XXXX --issuer YOUR-ISSUER-ID
 ```
 

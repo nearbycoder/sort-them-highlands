@@ -81,6 +81,7 @@ namespace Highlands.EditorTools
         [MenuItem("Highlands/3. Build iPhone and iPad (Xcode project)")]
         public static void IOS()
         {
+            if (!Phone.Ready()) return;
             Textures();
             Phone.Settings();
             PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
@@ -90,6 +91,7 @@ namespace Highlands.EditorTools
         /// <summary>The same Xcode project for the iOS Simulator on an Apple silicon Mac, in build/iOS-Sim.</summary>
         public static void Simulator()
         {
+            if (!Phone.Ready()) return;
             Textures();
             Phone.Settings();
             PlayerSettings.iOS.sdkVersion = iOSSdkVersion.SimulatorSDK;
