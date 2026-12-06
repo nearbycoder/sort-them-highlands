@@ -349,6 +349,7 @@ namespace Highlands
                 }
             }
             var bt = p.El("row buttons2");
+            bt.Button("Privacy Policy", "", () => Application.OpenURL("https://nearbycoder.github.io/sort-them-highlands/privacy.html"));
             bt.Button("Done", "big", () =>
                       {
                           Settings.Save();
