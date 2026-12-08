@@ -2,7 +2,7 @@
 
 A lorry has tipped 3,251 wee Highland coos all over Hamish's shop floor. Every one has its own shelf. Pick them up, find where they live, and earn enough to buy bigger arms, a longer reach and a sheepdog whistle on the way.
 
-**[Play it in your browser](https://nearbycoder.github.io/sort-them-highlands/#play)** · **[Download it for Mac, Windows or Linux](https://github.com/nearbycoder/sort-them-highlands/releases/latest)** · **[Watch the trailer](https://nearbycoder.github.io/sort-them-highlands/#trailer)** · **[Website](https://nearbycoder.github.io/sort-them-highlands/)**
+**[Play it in your browser](https://nearbycoder.github.io/sort-them-highlands/#play)** · **[Download the Android APK](https://github.com/nearbycoder/sort-them-highlands/releases/download/v1.1/SortThemHighlands-Android.apk)** · **[Download it for Mac, Windows or Linux](https://github.com/nearbycoder/sort-them-highlands/releases/latest)** · **[Watch the trailer](https://nearbycoder.github.io/sort-them-highlands/#trailer)** · **[Website](https://nearbycoder.github.io/sort-them-highlands/)**
 
 It is free and open source. If you enjoy it, you can [buy me a coffee](https://buymeacoffee.com/nearbycoder).
 
@@ -12,7 +12,7 @@ It recreates the mechanics of *Sort Them Ducks* with its own shop, coos, art, wr
 - Hamish, the shop's owner, talks you through it in his own voice
 - A guided first few minutes, then nine upgrades and three abilities to work towards
 - Ten golden bells to find, five legendary coos for the Hall of Hooves, a slot machine, bagpipes with a temper, and a record player with five folk tunes
-- Plays with a keyboard and mouse, a controller, or touch on iPhone and iPad, with graphics presets from low-power laptops to big screens
+- Plays with a keyboard and mouse, a controller, or touch on Android, iPhone and iPad, with graphics presets from low-power laptops to big screens
 
 ## Controls
 
@@ -75,6 +75,12 @@ export MAC_SIGN_IDENTITY='Developer ID Application: Your Name (TEAMID)'
 bash macos/release.sh 'build/Sort Them Highlands.app' build/mac-dist --keychain-profile YOUR_PROFILE
 # or: ... build/mac-dist --key AuthKey_XXXX.p8 --key-id XXXX --issuer YOUR-ISSUER-ID
 gh release create v1.1 build/mac-dist/SortThemHighlands-Mac.{dmg,zip} build/SortThemHighlands-{Windows.zip,Linux.tar.gz,Web.zip}
+```
+
+For Android, install the editor's **Android Build Support** module with its SDK, NDK and OpenJDK. Set `HIGHLANDS_ANDROID_KEYSTORE` to the path of the release keystore (alias `highlands`) and `HIGHLANDS_ANDROID_PASSWORD_FILE` to a private file containing the store and key password. Use the same signing key and increase the Android bundle version code for updates. From the repository root, run the editor to create `build/SortThemHighlands-Android.apk`:
+
+```sh
+Unity -batchmode -quit -projectPath "$PWD/game" -buildTarget Android -executeMethod Highlands.EditorTools.Build.Android
 ```
 
 The iPhone and iPad version builds an Xcode project with **3. Build iPhone and iPad** (switch the editor to iOS in **File > Build Profiles** first), then `ios/release.sh` archives it and uploads it to App Store Connect for TestFlight, signing with your team's automatic signing and an App Store Connect API key:

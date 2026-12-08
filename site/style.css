@@ -103,14 +103,14 @@ main > section { padding: clamp(56px, 8vw, 100px) 16px; }
 
 .get { text-align: center; background: var(--cream); }
 .get > p { color: var(--soft); max-width: 620px; margin: 0 auto 30px; }
-.get ul { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; max-width: 1000px; }
+.get ul { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1000px; }
+@media (max-width: 680px) { .get ul { grid-template-columns: 1fr; } }
 .get li { background: var(--paper); border-radius: var(--round); padding: 28px 26px 18px; box-shadow: 0 14px 30px rgba(58, 36, 24, .12); border: 3px solid transparent; }
 .get li.mine { border-color: var(--gold); }
 .get li p { color: var(--soft); font-size: 16px; margin-top: 16px; }
 .get li p a, .droiddeck a { color: var(--tartan); }
 .get code { font: 700 14px ui-monospace, Menlo, monospace; background: #efe2c6; padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 .droiddeck { max-width: 1000px; margin: 24px auto 0; background: var(--paper); border-radius: var(--round); padding: 26px 28px; box-shadow: 0 14px 30px rgba(58, 36, 24, .12); border: 3px solid transparent; text-align: left; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px 32px; align-items: center; }
-.droiddeck.mine { border-color: var(--gold); }
 .droiddeck h3 { margin: 0 0 8px; }
 .droiddeck p { color: var(--soft); font-size: 16px; margin: 0; }
 .dd-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }

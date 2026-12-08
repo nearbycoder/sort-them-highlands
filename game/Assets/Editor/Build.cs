@@ -77,6 +77,37 @@ namespace Highlands.EditorTools
             PlayerSettings.WebGL.nameFilesAsHashes = false;
             Player(BuildTarget.WebGL, "Web");
         }
+        [MenuItem("Highlands/3. Build Android APK")]
+        public static void Android()
+        {
+            string keystore = Environment.GetEnvironmentVariable("HIGHLANDS_ANDROID_KEYSTORE");
+            string passwordFile = Environment.GetEnvironmentVariable("HIGHLANDS_ANDROID_PASSWORD_FILE");
+            if (!File.Exists(keystore) || !File.Exists(passwordFile))
+                throw new InvalidOperationException("Set HIGHLANDS_ANDROID_KEYSTORE and HIGHLANDS_ANDROID_PASSWORD_FILE to the release signing files.");
+
+            string password = File.ReadAllText(passwordFile).TrimEnd('\r', '\n');
+            var signing = (PlayerSettings.Android.useCustomKeystore, PlayerSettings.Android.keystoreName,
+                           PlayerSettings.Android.keyaliasName, PlayerSettings.Android.keystorePass, PlayerSettings.Android.keyaliasPass);
+            bool bundle = EditorUserBuildSettings.buildAppBundle;
+            bool export = EditorUserBuildSettings.exportAsGoogleAndroidProject;
+            try
+            {
+                PlayerSettings.Android.useCustomKeystore = true;
+                PlayerSettings.Android.keystoreName = Path.GetFullPath(keystore);
+                PlayerSettings.Android.keyaliasName = "highlands";
+                PlayerSettings.Android.keystorePass = PlayerSettings.Android.keyaliasPass = password;
+                EditorUserBuildSettings.buildAppBundle = false;
+                EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
+                WithoutResidentDrawer(() => Player(BuildTarget.Android, "SortThemHighlands-Android.apk"));
+            }
+            finally
+            {
+                (PlayerSettings.Android.useCustomKeystore, PlayerSettings.Android.keystoreName,
+                 PlayerSettings.Android.keyaliasName, PlayerSettings.Android.keystorePass, PlayerSettings.Android.keyaliasPass) = signing;
+                EditorUserBuildSettings.buildAppBundle = bundle;
+                EditorUserBuildSettings.exportAsGoogleAndroidProject = export;
+            }
+        }
         /// <summary>The Xcode project for iPhone and iPad, in build/iOS. ios/release.sh archives it and sends it to TestFlight.</summary>
         [MenuItem("Highlands/3. Build iPhone and iPad (Xcode project)")]
         public static void IOS()
