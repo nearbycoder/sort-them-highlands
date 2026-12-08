@@ -454,7 +454,7 @@ namespace Highlands
                     v.Text(F(u.value[l]), "from");
                     if (!max)
                     {
-                        v.Text("➜", "arrow");
+                        v.Text("to", "arrow");
                         v.Text(F(u.value[l + 1]), "to");
                     }
                 }
