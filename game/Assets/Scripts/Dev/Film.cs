@@ -25,7 +25,7 @@ namespace Highlands
     ///   end
     ///
     /// Commands: wait s · money n · give Upgrade level · pick n · shelve · shelveall gap · throw · drop · ability i ·
-    /// fill x y z n gap · fillnear n gap · progress fraction · spin symbol · pipes · bell · say text · menu upgrades|close ·
+    /// fill x y z n gap · fillnear n gap · progress fraction · oatcake · pipes · bell · say text · menu upgrades|close ·
     /// buy Upgrade · ending · click · stand x z yaw pitch · clear · tut on|off
     /// Each clip writes name.mp4 and name.wav (what the game sounded like) into DIR.
     /// </summary>
@@ -407,13 +407,10 @@ namespace Highlands
                 Hud.I.ClearToasts();
                 break;
             }
-            case "spin":
-            {
-                HaggisPot.Force = Array.IndexOf(HaggisPot.Symbols, a[1]);
-                g.S.money = Mathf.Max(g.S.money, 200);
-                Nearest<HaggisPot>(Here).Use();
+            case "oatcake":
+                g.S.money = Mathf.Max(g.S.money, TreatCounter.Price);
+                g.BuyOatcake();
                 break;
-            }
             case "pipes":
                 Nearest<Bagpipes>(Here)?.Light();
                 break;

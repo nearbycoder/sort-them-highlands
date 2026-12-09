@@ -363,6 +363,30 @@ namespace Highlands
             Nav(openTab);
         }
 
+        public void Oatcakes()
+        {
+            Pause(true);
+            var g = Game.I;
+            var p = Panel("small", TreatCounter.Item);
+            var buttons = p.El("buttons");
+            if (g.HasOatcake)
+                buttons.Text($"Oatcake enjoyed! You can now carry {g.Carry} coos.", "sub center");
+            else
+            {
+                buttons.Text($"Permanently carry {TreatCounter.ExtraCarry} more coos. Your capacity goes from {g.Carry} to {g.Carry + TreatCounter.ExtraCarry}.", "sub center");
+                buttons.Text($"One per shop. {TreatCounter.Price} coins. You have {Ui.N(g.S.money)}.", "sub center");
+                if (g.S.money >= TreatCounter.Price)
+                    buttons.Button($"Buy for {TreatCounter.Price} coins", "big", () =>
+                    {
+                        g.BuyOatcake();
+                        Oatcakes();
+                    });
+            }
+            buttons.Button("Back to sorting", "", Close);
+            back = Close;
+            Nav();
+        }
+
         // ---- MOO-VE UP -----------------------------------------------------------------------
         Upgrade upSel;
         public void Upgrades()

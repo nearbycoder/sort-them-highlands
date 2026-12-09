@@ -314,8 +314,7 @@ def scene_machines():
     plane('floor', (30, 30), (0, 0, 0), floor)
     P(shop.tartan_tower, (4, 0, 2))
     P(shop.upgrade_machine, (-1.7, 0, -1.4), 180)
-    P(shop.slot_machine, (1.7, 0, -1.4), 180)
-    P(shop.slot_lever, (1.7 - .47, 1.15, -1.4), 180)
+    P(shop.treat_counter, (1.7, 0, -1.4), 180)
     P(shop.neon_coo, (0, 4.3, 6), 180, .9)
     light_rig(3.0, .55)
     for x in (-3, 4):
@@ -368,7 +367,7 @@ def scene_props():
     floor = floor_material()
     light_rig(2.6, .7)
     items = [(shop.crate, {}), (shop.barrel, {}), (shop.wool_bale, {}), (shop.plant, {}), (shop.sack, {}), (shop.log_basket, {}),
-             (shop.bench, {}), (shop.side_table, {}), (shop.coat_stand, {}), (shop.tartan_tower, {}), (shop.slot_machine, {}), (shop.wall_panel, {"name": "WallWindow", "window": True})]
+             (shop.bench, {}), (shop.side_table, {}), (shop.coat_stand, {}), (shop.tartan_tower, {}), (shop.treat_counter, {}), (shop.wall_panel, {"name": "WallWindow", "window": True})]
     for i, (fn, k) in enumerate(items):
         k = dict(k); nm = k.pop('name', None)
         o = P(fn, (0, 0, 0), 25, 1, *([nm] if nm else []), **k)

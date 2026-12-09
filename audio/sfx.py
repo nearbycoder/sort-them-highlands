@@ -203,36 +203,6 @@ for i, f in enumerate([659, 784, 1047, 1319]):
     at(x, pluck(f / 2, .8) * .3, i * .08)
 out('ach', x, wet=.3, size=1.4)
 
-x = np.zeros(int(3.0 * SR))
-for i in range(22):
-    c = coin()
-    at(x, c * rng.uniform(.4, .8), .05 + i * .08 + rng.uniform(0, .03))
-for t0, f, d in [(.2, 523, .14), (.34, 659, .14), (.48, 784, .14), (.62, 1047, .9)]:
-    at(x, fid(f, d) * 1.4, t0)
-out('jackpot', x, wet=.25, size=1.5)
-
-# ---- the Haggis Pot -----------------------------------------------------------------------------
-n = int(.45 * SR)
-x = np.zeros(n)
-for i in range(6):
-    at(x, band(noise(int(.02 * SR)), 1500, 5000) * decay(int(.02 * SR), .004) * .5, i * .035)
-at(x, thump(160, 60, .2, click=.8), .25)
-out('lever', x, peak=.7)
-n = int(1.6 * SR)
-x = np.zeros(n)
-t0 = 0
-k = 0
-while t0 < 1.55:
-    at(x, (band(noise(int(.015 * SR)), 2000, 6000) * decay(int(.015 * SR), .003) + .3 * np.sin(phase(np.full(int(.015 * SR), 1800.))) * decay(int(.015 * SR), .004)) * (.6 + .4 * (k % 2)), t0)
-    t0 += .045
-    k += 1
-out('reels', x, peak=.5)
-n = int(.5 * SR)
-x = thump(300, 140, .12, click=.9) * .8
-x = np.concatenate([x, np.zeros(n - len(x))])
-at(x, bell(1319, .4) * .3, .02)
-out('reel_stop', x, peak=.6)
-
 # record player: the needle finds the groove
 n = int(1.2 * SR)
 x = thump(120, 60, .15, click=.3) * .6

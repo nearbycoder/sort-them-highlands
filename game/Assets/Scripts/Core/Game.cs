@@ -17,8 +17,8 @@ namespace Highlands
         public bool[] legends = new bool[Legends.Ids.Length];       // on their plinth
         public List<string> ach = new List<string>();
         public float time;
-        public int spins, thrown, piped, totalSorted, spent;
-        public float[] cd = { 1, 1, 1 };   // cooldown multipliers won at the Haggis Pot
+        public int thrown, piped, totalSorted, spent;
+        public float[] cd = { 1, 1, 1 };   // saved ability cooldown multipliers
         public int carryBonus;
         public bool weeYou, weeYouPlaced, ended, started;
         public int tut, tutSorted;     // tutorial lesson (99 = finished) and how many coos it has led you to
@@ -81,6 +81,19 @@ namespace Highlands
             Save();
             return true;
         }
+        public bool HasOatcake => S.ach.Contains("oatcake");
+
+        public bool BuyOatcake()
+        {
+            if (HasOatcake || S.money < TreatCounter.Price) return false;
+            S.carryBonus += TreatCounter.ExtraCarry;
+            Achieve("oatcake");
+            Spend(TreatCounter.Price);
+            Save();
+            Sfx.Play("buy");
+            return true;
+        }
+
         public void Earn(int n)
         {
             S.money += n;

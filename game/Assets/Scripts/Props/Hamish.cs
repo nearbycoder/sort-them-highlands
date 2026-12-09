@@ -49,7 +49,6 @@ namespace Highlands
         public static readonly string[] Middle =
         {
             "The place is looking grand. Customers will be queuing out the door!",
-            "Have you tried the Haggis Pot? Feeling lucky?",
             "Mind the bagpipes. Grumpy things, they are.",
             "Put a record on if you like. It helps the wee ones settle.",
         };

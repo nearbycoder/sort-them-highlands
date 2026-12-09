@@ -104,11 +104,11 @@ film S10_comebye 4.5
 end
 empty
 clear
-film S11_jackpot 5
+film S11_oatcake 5
  hand .2
  key 0    0.85 1.55 -8.4   1.7 1.25 -6.4   40
  key 5    1.25 1.45 -7.75  1.7 1.25 -6.4   38
- at .3 spin Coo
+ at .3 oatcake
 end
 film S12_pipes 5.5
  hand .3

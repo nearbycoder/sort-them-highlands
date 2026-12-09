@@ -462,7 +462,7 @@ namespace Highlands.EditorTools
             C("backdrop_loch.png", "Backdrop.png");
             C("crofter_portrait.png", "CrofterPortrait.png");
             foreach (var p in new[] { "painting_glen", "painting_portrait", "painting_bothy", "painting_herd", "painting_nessie", "painting_lighthouse",
-                                      "poster_moove_up", "poster_haggis_pot", "poster_crofter", "poster_sale" })
+                                      "poster_moove_up", "poster_crofter", "poster_sale" })
                 C(p + ".png", "Art_" + p + ".png");
             Textures();
         }
@@ -952,24 +952,8 @@ namespace Highlands.EditorTools
             up.AddComponent<UpgradeMachine>();
             var scr = Quad("Screen", up.transform, new Vector3(0, 1.46f, .172f), new Vector2(.62f, .44f), mats["Screen"]);
             scr.transform.localRotation = Quaternion.Euler(-8, 0, 0);
-            var slotM = Put("SlotMachine", props, new Vector3(1.7f, 0, -6.4f), 180);
-            Solid(slotM);
-            Interact(slotM);
-            var hp = slotM.AddComponent<HaggisPot>();
-            hp.reels = new Renderer[3];
-            for (int i = 0; i < 3; i++)
-                hp.reels[i] = Quad("Reel" + i, slotM.transform, new Vector3((i - 1) * .21f, 1.38f, .172f), new Vector2(.19f, .26f), mats["Reels"]).GetComponent<Renderer>();
-            hp.lever = Put("SlotLever", slotM.transform, slotM.transform.TransformPoint(new Vector3(.47f, 1.15f, 0)), 180).transform;
-            var lamp = new GameObject("Lamp").AddComponent<Light>();
-            lamp.transform.SetParent(slotM.transform, false);
-            lamp.transform.localPosition = new Vector3(0, 2.1f, .3f);
-            lamp.type = LightType.Point;
-            lamp.range = 3;
-            lamp.intensity = 2;
-            lamp.color = new Color(1, .7f, .3f);
-            hp.lamp = lamp;
-            var poster1 = Frame("Art_poster_moove_up", props, new Vector3(-1.7f, 3.0f, -6.5f), 180, false, .7f);
-            var poster2 = Frame("Art_poster_haggis_pot", props, new Vector3(1.7f, 3.0f, -6.5f), 180, false, .7f);
+            PlaceTreatCounter(props);
+            Frame("Art_poster_moove_up", props, new Vector3(-1.7f, 3.0f, -6.5f), 180, false, .7f);
             var counter = Put("Counter", props, new Vector3(-3.25f, 0, -10.0f), 90);
             Solid(counter);
             Put("HeatherPot", props, new Vector3(-3.25f, 1.06f, -11.1f), 0, .5f);
@@ -1139,6 +1123,14 @@ namespace Highlands.EditorTools
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
+        }
+
+        static void PlaceTreatCounter(Transform props)
+        {
+            var counter = Put("TreatCounter", props, new Vector3(1.7f, 0, -6.4f), 180);
+            Solid(counter);
+            Interact(counter);
+            counter.AddComponent<TreatCounter>();
         }
 
         static void Interact(GameObject g)

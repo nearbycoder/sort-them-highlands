@@ -2,7 +2,7 @@
 blender -b -P blender/shop.py   (writes game/Assets/Models/Shop/*.fbx and build/previews/shop.png)
 
 Every model keeps the name, pivot, facing and footprint that game/Assets/Editor/Build.cs relies on
-(shelf grid W x D and LEVELS, screen / reel / lever spots on the machines, tower tier radii and heights...).
+(shelf grid W x D and LEVELS, signs and controls at the shop counters, tower tier radii and heights...).
 Material slots are the ones Build.cs maps: Paint, Plastic, Wood, Metal, Cloth, Stone, Emit, Glass, Leaves, Knit, Tartan*.
 """
 import sys, os, math, random
@@ -449,58 +449,6 @@ def upgrade_machine():
     return m
 
 
-def slot_machine():
-    """The Haggis Pot: a one-armed bandit. Reel quads at (+-.21|0, 1.38, .172), lever at (.47, 1.15, 0) (Build.cs)."""
-    m = Model('SlotMachine', 'Shop', ao=.6, aodist=.4)
-    PLUM, PLUMD = '7a2e5a', '4e1a3a'
-    m.box((.8, 1.0, .62), PLUM, 'Plastic', pos=(0, .5, 0), bevel=.05, seg=3)
-    m.box((.84, .1, .66), '1c1416', 'Plastic', pos=(0, .05, 0), bevel=.02)
-    m.box((.8, .75, .45), PLUM, 'Plastic', pos=(0, 1.35, -.08), bevel=.06, seg=3)
-    # chrome strips down the corners
-    m.box((.82, .035, .64), 'f2b632', 'Plastic', pos=(0, 1.0, 0), bevel=.012)
-    m.box((.82, .02, .47), CHROME, 'Metal', pos=(0, 1.715, -.08), bevel=.008)
-    # reel window: black glass in a chrome frame, gold pinstripe
-    m.box((.66, .3, .02), '1a1416', 'Plastic', pos=(0, 1.38, .16), bevel=.012)
-    sweep(m, [(0, -.012), (.035, -.012), (.035, .008), (.015, .02), (0, .016)], rect(.64, .28), CHROME, 'Metal', pos=(0, 1.38, .168))
-    m.box((.7, .012, .01), 'f2b632', 'Plastic', pos=(0, 1.56, .145), bevel=0)
-    m.box((.7, .012, .01), 'f2b632', 'Plastic', pos=(0, 1.2, .145), bevel=0)
-    # dome lamp on top (the game lights it)
-    m.lathe([(0, 0), (.4, 0), (.42, .06), (.36, .22), (0, .26)], 'f2b632', 'Plastic', pos=(0, 1.72, -.08), scale=(1, 1, .6), seg=24)
-    m.torus(.405, .014, CHROME, 'Metal', pos=(0, 1.735, -.08), scale=(1, 1, .6), seg=32, rs=6)
-    m.lathe([(0, .0), (.05, 0), (.05, .03), (.02, .06), (0, .09)], 'f2b632', 'Metal', pos=(0, 1.96, -.08), seg=12)
-    # belly glass with the name, lit from behind
-    m.box((.62, .26, .015), 'ffe7b0', 'Emit', pos=(0, .8, .313), bevel=.006)
-    m.text('HAGGIS POT', .085, '7a1e2e', pos=(0, .8, .325), rot=(0, 180, 0), depth=.01)
-    sweep(m, [(0, -.01), (.025, -.01), (.025, .006), (.01, .014), (0, .012)], rect(.62, .26), CHROME, 'Metal', pos=(0, .8, .318))
-    # button deck, coin slot, payout tray
-    m.box((.7, .16, .3), PLUMD, 'Plastic', pos=(0, 1.0, .32), rot=(14, 0, 0), bevel=.03, seg=2)
-    for i, c in enumerate(('e04a4a', 'f2b632', 'f2b632')):
-        m.cyl(.03, .02, c, 'Plastic', pos=(-.2 + i * .14, 1.085, .38), rot=(14, 0, 0), seg=12, bevel=.006)
-    m.box((.1, .06, .02), CHROME, 'Metal', pos=(.24, 1.08, .4), rot=(14, 0, 0), bevel=.006)
-    m.box((.04, .008, .01), '15171b', 'Plastic', pos=(.24, 1.088, .41), rot=(14, 0, 0), bevel=0)
-    m.box((.5, .12, .14), CHROME, 'Metal', pos=(0, .5, .37), bevel=.03, seg=2)
-    m.box((.44, .08, .1), '2a2428', 'Metal', pos=(0, .53, .38), bevel=.02)
-    m.box((.66, .06, .02), BRASS, 'Metal', pos=(0, .36, .315), bevel=.006)
-    # lever housing on the right side
-    m.box((.06, .3, .12), CHROME, 'Metal', pos=(.44, 1.15, 0), bevel=.02, seg=2)
-    m.cyl(.05, .03, CHROME, 'Metal', pos=(.465, 1.15, 0), rot=(0, 0, 90), seg=16, bevel=.006)
-    return m
-
-
-def slot_lever():
-    m = Model('SlotLever', 'Shop', ao=0)
-    m.beam((0, 0, 0), (0, .38, 0), .014, CHROME, 'Metal', seg=10)
-    m.cyl(.022, .03, CHROME, 'Metal', pos=(0, .02, 0), seg=10, bevel=.005)
-    m.ball(.05, 'e04a4a', 'Plastic', pos=(0, .4, 0))
-    return m
-
-
-def slot_reel():
-    m = Model('SlotReel', 'Shop', ao=0)
-    m.cyl(.09, .16, 'f6f0e4', 'Plastic', rot=(0, 0, 90), seg=24)
-    return m
-
-
 def tartan_skirt(m, R, y0, y1, mat='TartanRed', pleats=28, seed=0):
     """A box-pleated tartan valance round a tier, swagged at the hem. UVs run round the skirt (whole repeats)."""
     seg = pleats * 4
@@ -558,6 +506,31 @@ def tower_plaque():
     m = Model('TowerPlaque', 'Shop', ao=.3)
     m.box((.32, .1, .012), BRASS, 'Metal', bevel=.005, seg=2)
     m.box((.29, .075, .004), '2b1d14', 'Paint', pos=(0, 0, .007), bevel=0)
+    return m
+
+
+def treat_counter():
+    """Painted bakery stall with a plate of oatcakes and a lettered menu facing the player."""
+    m = Model('TreatCounter', 'Shop', ao=.55, aodist=.18)
+    m.box((1.26, .86, .66), TEALD, 'Paint', pos=(0, .48, 0), bevel=.025)
+    for x in (-.4, 0, .4):
+        raised_panel(m, .34, .56, (x, .49, .33), TEAL)
+    m.box((1.36, .08, .76), OAKL, 'Wood', pos=(0, .95, 0), bevel=.025, seg=3)
+    for x in (-.52, .52):
+        m.box((.045, .88, .045), OAKD, 'Wood', pos=(x, 1.42, -.27))
+    m.box((1.29, .51, .075), OAK, 'Wood', pos=(0, 1.69, -.26), bevel=.02)
+    m.box((1.22, .44, .018), TEALD, 'Paint', pos=(0, 1.69, -.214), bevel=.012)
+    for label, size, y, color in [('HIGHLAND', .09, 1.825, CREAM), ('OATCAKES', .16, 1.69, CREAM),
+                                  ('100 COINS', .089, 1.545, 'ffd27d')]:
+        m.text(label, size, color, pos=(0, y, -.20), rot=(0, 180, 0), depth=.003)
+    m.lathe([(0, 0), (.34, 0), (.37, .022), (.36, .036), (.3, .018), (0, .018)],
+            CREAM, 'Paint', pos=(0, .992, .035), scale=(1.34, 1, .74), seg=32)
+    for x, z, layers in [(-.21, .08, 3), (.04, .13, 2), (.2, -.045, 4)]:
+        for layer in range(layers):
+            y = 1.04 + layer * .037
+            m.cyl(.119, .038, 'c99157', 'Paint', pos=(x, y, z), rot=(0, layer * 17, 0), seg=11, bevel=.005)
+        for dx, dz in [(-.04, .03), (.045, .015), (0, -.047)]:
+            m.ball(.012, 'f1cd86', 'Paint', pos=(x + dx, y + .02, z + dz), scale=(1, .3, .55), sub=1)
     return m
 
 
@@ -1220,7 +1193,7 @@ if __name__ == '__main__':
     reset()
     shelf_unit(); label_plate(); category_sign(); pendant_lamp(); wall_lamp()
     wall_panel('WallPlain'); wall_panel('WallWindow', window=True); wall_panel('WallDoor', door=True)
-    column(); truss(); roof_bay(); upgrade_machine(); slot_machine(); slot_lever(); slot_reel()
+    column(); truss(); roof_bay(); upgrade_machine(); treat_counter()
     tartan_tower(); tower_plaque(); counter(); door_leaf(); neon_coo(); plant(); plant('FernPot', 'fern')
     wool_bale(); crate(); barrel(); bench(); frame(); frame(.75, 1.0, 'FrameTall'); bothy(); cowbell(); bagpipe_bomb(); coin(); lorry()
     sack(); bunting(); log_basket(); bookcase(); rug_runner(); side_table(); coat_stand(); bothy_floor(); bothy_ceiling()

@@ -31,7 +31,7 @@ CUTS = [
     (19.11, 'S08_carry',     0.8,  'Carry loads',          .6),
     (21.13, 'S09_throw',     1.0,  'Throw them home',      .6),
     (23.10, 'S10_comebye',   1.2,  'Whistle them over',    .6),
-    (25.10, 'S11_jackpot',   1.5,  'Try your luck',        .6),
+    (25.10, 'S11_oatcake',   1.5,  'Time for an oatcake',        .6),
     (27.63, 'S12_pipes',     2.0,  'Mind the bagpipes',    .7),
     (30.12, 'S13_bell',      1.0,  'Ring the bell',        .6),
     (32.14, 'S14_tower',     2.0,  'Build the tower',      .6),

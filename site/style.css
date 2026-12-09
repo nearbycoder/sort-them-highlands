@@ -88,7 +88,7 @@ main > section { padding: clamp(56px, 8vw, 100px) 16px; }
         background: none; }
 .shop figure { margin: 0; background: var(--paper); border-radius: var(--round); overflow: hidden; box-shadow: 0 14px 30px rgba(58, 36, 24, .15); }
 .shop figure.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; }
-.shop video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #d9c9ab; }
+.shop video, .shop figure > img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #d9c9ab; }
 .shop figcaption { padding: 20px 24px 22px; }
 .shop figcaption p { color: var(--soft); margin: 0; }
 .shop figure.wide figcaption { padding: 28px 36px; }

@@ -11,7 +11,7 @@ It recreates the mechanics of *Sort Them Ducks* with its own shop, coos, art, wr
 - 3,251 coos in 296 kinds across 25 themed shelves, from Folklore and Pirates to Sweets and Space
 - Hamish, the shop's owner, talks you through it in his own voice
 - A guided first few minutes, then nine upgrades and three abilities to work towards
-- Ten golden bells to find, five legendary coos for the Hall of Hooves, a slot machine, bagpipes with a temper, and a record player with five folk tunes
+- Ten golden bells to find, five legendary coos for the Hall of Hooves, a Highland oatcake counter, bagpipes with a temper, and a record player with five folk tunes
 - Plays with a keyboard and mouse, a controller, or touch on Android, iPhone and iPad, with graphics presets from low-power laptops to big screens
 
 ## Controls
@@ -27,7 +27,7 @@ The game shows the right buttons for a keyboard, a controller or a touch screen 
 | Throw | Right mouse button | Left trigger | Throw button |
 | Put one down | Q | B | Drop button |
 | Switch which coo you're holding | Mouse wheel | Bumpers | Tap it in the row at the bottom |
-| Talk, use, ring, spin | E | X | Tap it |
+| Talk, browse, ring | E | X | Tap it |
 | Abilities | 1, 2, 3 | D-pad left, up, right | Tap the ability |
 | Upgrades | Tab | View | Upgrades button |
 | Pause and settings | Esc | Menu | Pause button |

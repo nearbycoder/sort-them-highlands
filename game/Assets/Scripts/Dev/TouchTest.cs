@@ -91,6 +91,7 @@ namespace Highlands
 
             // a controller takes over: the touch controls get out of the way, and come back at the next touch
             yield return PadTurn();
+            yield return TestOatcake(at);
 
             // enough money for the first upgrade, so the shop's buttons get tapped too
             Game.I.S.money += Upgrade.Arms.cost[0] + 6;
@@ -306,6 +307,55 @@ namespace Highlands
             yield return null;
             if (touch != null && touch.ClassListContains("hide") || !In.Touch) Fail("the touch controls didn't come back after a touch");
             InputSystem.RemoveDevice(pad);
+        }
+
+        IEnumerator TestOatcake(AutoTest at)
+        {
+            var counter = FindFirstObjectByType<TreatCounter>();
+            if (!counter)
+            {
+                Fail("missing treat counter");
+                yield break;
+            }
+            var player = Player.I;
+            var start = player.transform.position;
+            float yaw = player.yaw, pitch = player.pitch;
+            player.Teleport(counter.transform.position + 2.1f * counter.transform.forward + Vector3.up * .12f, 0);
+            player.pitch = 4;
+            yield return new WaitForSeconds(.6f);
+
+            IEnumerator Browse()
+            {
+                yield return Tap(player.cam.WorldToScreenPoint(counter.transform.position + Vector3.up * 1.45f));
+                yield return new WaitForSecondsRealtime(.6f);
+            }
+
+            var game = Game.I;
+            int money = game.S.money, carry = game.Carry, spent = game.S.spent;
+            string buy = $"Buy for {TreatCounter.Price} coins";
+            at.Snap("oatcake_01_counter");
+            yield return Browse();
+            if (Find(TreatCounter.Item) == null || Find(buy) != null || game.S.money != money)
+                Fail("browsing without enough coins");
+            yield return Press("Back to sorting");
+            game.Earn(TreatCounter.Price);
+            yield return Browse();
+            if (Find(buy) == null || game.S.money != money + TreatCounter.Price) Fail("missing fixed-price offer");
+            at.Snap("oatcake_02_offer");
+            yield return Press(buy);
+            if (!game.HasOatcake || game.Carry != carry + TreatCounter.ExtraCarry || game.S.money != money ||
+                game.S.spent != spent + TreatCounter.Price) Fail("incorrect oatcake charge or capacity");
+            at.Snap("oatcake_03_owned");
+            yield return Press("Back to sorting");
+            yield return Browse();
+            if (Find(TreatCounter.Item) == null || Find(buy) != null) Fail("could buy a second oatcake");
+            yield return Press("Back to sorting");
+            var saved = JsonUtility.FromJson<SaveData>(System.IO.File.ReadAllText(Game.SavePath));
+            if (!saved.ach.Contains("oatcake") || saved.carryBonus != game.S.carryBonus || saved.money != money)
+                Fail("oatcake purchase did not persist");
+            Debug.Log($"HIGHLANDS oatcake QA carry {carry} to {game.Carry}, spent {game.S.spent - spent}, failures {failures}");
+            player.Teleport(start, yaw);
+            player.pitch = pitch;
         }
 
         /// <summary>Taps one of the on-screen buttons, holding it for a few frames.</summary>
